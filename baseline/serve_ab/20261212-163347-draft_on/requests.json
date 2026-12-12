@@ -1,0 +1,30 @@
+﻿[
+    {
+        "completion_tokens":  32,
+        "finish":  "length",
+        "wall_s":  3.06,
+        "warmup":  true,
+        "topic":  "Write a Python function that parses a CS"
+    },
+    {
+        "completion_tokens":  256,
+        "finish":  "length",
+        "wall_s":  15.66,
+        "warmup":  false,
+        "topic":  "Write a Python function that parses a CS"
+    },
+    {
+        "completion_tokens":  256,
+        "finish":  "length",
+        "wall_s":  16.79,
+        "warmup":  false,
+        "topic":  "Explain how photosynthesis works, step b"
+    },
+    {
+        "completion_tokens":  256,
+        "finish":  "length",
+        "wall_s":  17.57,
+        "warmup":  false,
+        "topic":  "Write a complete HTML page with a canvas"
+    }
+]

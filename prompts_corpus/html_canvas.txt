@@ -1,0 +1,17 @@
+Write a complete HTML page with a canvas that draws a bouncing ball animation in JavaScript. The page should have a dark background, a slowly bouncing ball with a trailing motion effect, and a small control panel with sliders for gravity and bounce restitution. Continue and complete this code:
+
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Bouncing ball</title>
+<style>body { margin: 0; background: #111; display: grid; place-items: center; height: 100vh; }</style>
+</head>
+<body>
+<canvas id="c" width="900" height="520"></canvas>
+<script>
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+let x = 100, y = 80, vx = 180, vy = 40;
+let gravity = 300, rest = 0.86, last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.032, (now - last) / 1000); last = now;
+  vy += gravity * dt; x += vx * dt; y += vy * dt;

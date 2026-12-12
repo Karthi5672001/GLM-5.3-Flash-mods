@@ -1,0 +1,17 @@
+﻿[
+    {
+        "error":  "The remote server returned an error: (400) Bad Request.",
+        "wall_s":  0.02,
+        "turn":  "turn1_cold32k"
+    },
+    {
+        "error":  "The remote server returned an error: (400) Bad Request.",
+        "wall_s":  0,
+        "turn":  "turn2_append"
+    },
+    {
+        "error":  "The remote server returned an error: (400) Bad Request.",
+        "wall_s":  0,
+        "turn":  "turn3_append"
+    }
+]

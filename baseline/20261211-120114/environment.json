@@ -1,0 +1,312 @@
+﻿{
+    "timestamp":  "2026-12-11T12:01:16.1385814+00:00",
+    "computer":  "DESKTOP-UFBE86U",
+    "os_caption":  "Microsoft Windows 11 Pro",
+    "os_version":  "10.0.26200",
+    "os_build":  "26200",
+    "cpu_name":  "AMD Ryzen 7 9800X3D 8-Core Processor           ",
+    "cpu_cores":  8,
+    "cpu_logical":  16,
+    "motherboard":  "ASRock X670E Taichi Carrara",
+    "bios_version":  "4.20",
+    "bios_release_date":  "\/Date(1776297600000)\/",
+    "ram_modules":  [
+                        {
+                            "speed_rated":  4800,
+                            "manufacturer":  "Unknown",
+                            "configured_mhz":  6000,
+                            "capacity_gb":  48,
+                            "locator":  "DIMM 1"
+                        },
+                        {
+                            "speed_rated":  4800,
+                            "manufacturer":  "Unknown",
+                            "configured_mhz":  6000,
+                            "capacity_gb":  48,
+                            "locator":  "DIMM 1"
+                        }
+                    ],
+    "phys_total_gb":  93.58,
+    "phys_free_gb":  55.92,
+    "commit_limit_gb":  102.49,
+    "commit_free_gb":  37.14,
+    "pagefile_usage":  [
+                           {
+                               "name":  "C:\\pagefile.sys",
+                               "allocated_mb":  9120,
+                               "current_mb":  101
+                           }
+                       ],
+    "pagefile_setting":  [
+
+                         ],
+    "volumes":  [
+                    {
+                        "used_gb":  670.08,
+                        "drive":  "C",
+                        "root":  "C:\\",
+                        "free_gb":  27.69
+                    },
+                    {
+                        "used_gb":  446.96,
+                        "drive":  "E",
+                        "root":  "E:\\",
+                        "free_gb":  0.16
+                    },
+                    {
+                        "used_gb":  446.68,
+                        "drive":  "F",
+                        "root":  "F:\\",
+                        "free_gb":  0.43
+                    },
+                    {
+                        "used_gb":  0.03,
+                        "drive":  "G",
+                        "root":  "G:\\",
+                        "free_gb":  0.06
+                    },
+                    {
+                        "used_gb":  1862.2,
+                        "drive":  "H",
+                        "root":  "H:\\",
+                        "free_gb":  0.8
+                    },
+                    {
+                        "used_gb":  953.57,
+                        "drive":  "I",
+                        "root":  "I:\\",
+                        "free_gb":  0.28
+                    },
+                    {
+                        "used_gb":  930.57,
+                        "drive":  "J",
+                        "root":  "J:\\",
+                        "free_gb":  0.93
+                    },
+                    {
+                        "used_gb":  1874.78,
+                        "drive":  "K",
+                        "root":  "K:\\",
+                        "free_gb":  32.93
+                    },
+                    {
+                        "used_gb":  1862.95,
+                        "drive":  "L",
+                        "root":  "L:\\",
+                        "free_gb":  0.05
+                    },
+                    {
+                        "used_gb":  348.38,
+                        "drive":  "M",
+                        "root":  "M:\\",
+                        "free_gb":  0.43
+                    },
+                    {
+                        "used_gb":  446.35,
+                        "drive":  "N",
+                        "root":  "N:\\",
+                        "free_gb":  0.03
+                    },
+                    {
+                        "used_gb":  931.02,
+                        "drive":  "O",
+                        "root":  "O:\\",
+                        "free_gb":  0.47
+                    },
+                    {
+                        "used_gb":  1862.9,
+                        "drive":  "R",
+                        "root":  "R:\\",
+                        "free_gb":  0.1
+                    },
+                    {
+                        "used_gb":  952.38,
+                        "drive":  "S",
+                        "root":  "S:\\",
+                        "free_gb":  0.56
+                    }
+                ],
+    "physical_disks":  [
+                           {
+                               "interface":  "IDE",
+                               "size_gb":  447.1,
+                               "model":  "INTEL SSDSC2BX480G4"
+                           },
+                           {
+                               "interface":  "SCSI",
+                               "size_gb":  953.9,
+                               "model":  "Sabrent"
+                           },
+                           {
+                               "interface":  "SCSI",
+                               "size_gb":  1863,
+                               "model":  "FIKWOT FX991 2TB"
+                           },
+                           {
+                               "interface":  "SCSI",
+                               "size_gb":  698.6,
+                               "model":  "Dell Express Flash NVMe P4800X 750GB SFF"
+                           },
+                           {
+                               "interface":  "SCSI",
+                               "size_gb":  931.5,
+                               "model":  "KINGSTON SNV3S1000G"
+                           },
+                           {
+                               "interface":  "IDE",
+                               "size_gb":  447.1,
+                               "model":  "INTEL SSDSC2BX480G4"
+                           },
+                           {
+                               "interface":  "IDE",
+                               "size_gb":  447.1,
+                               "model":  "INTEL SSDSC2BX480G4"
+                           },
+                           {
+                               "interface":  "SCSI",
+                               "size_gb":  931.5,
+                               "model":  "CT1000P3 10SSD8 SCSI Disk Device"
+                           },
+                           {
+                               "interface":  "SCSI",
+                               "size_gb":  953.9,
+                               "model":  "SAMSUNG MZVLW1T0HMLH-00000"
+                           },
+                           {
+                               "interface":  "USB",
+                               "size_gb":  1863,
+                               "model":  "FIKWOT F X991 2TB USB Device"
+                           },
+                           {
+                               "interface":  "SCSI",
+                               "size_gb":  698.6,
+                               "model":  "Dell Express Flash NVMe P4800X 750GB SFF"
+                           },
+                           {
+                               "interface":  "IDE",
+                               "size_gb":  1863,
+                               "model":  "Samsung SSD 870 QVO 2TB"
+                           },
+                           {
+                               "interface":  "SCSI",
+                               "size_gb":  1907.7,
+                               "model":  "Lexar SSD NM1090 PRO 2TB"
+                           }
+                       ],
+    "gpu_query_csv":  [
+
+                      ],
+    "tools":  [
+                  {
+                      "tool":  "cmake",
+                      "output":  "cmake version 4.4.3"
+                  },
+                  {
+                      "tool":  "git",
+                      "output":  "git version 2.54.0.windows.1"
+                  },
+                  {
+                      "tool":  "nvcc",
+                      "output":  "Build cuda_13.3.r13.3/compiler.37862127_0"
+                  },
+                  {
+                      "tool":  "ncu",
+                      "output":  "NVIDIA (R) Nsight Compute Command Line Profiler"
+                  },
+                  {
+                      "tool":  "nsys",
+                      "output":  "NVIDIA Nsight Systems version 2026.1.3.243-261337792075v0"
+                  },
+                  {
+                      "tool":  "py-launcher",
+                      "output":  "-V:3.14 *        C:\\Users\\Karthi\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe"
+                  },
+                  {
+                      "tool":  "python-3.11",
+                      "output":  "Python 3.11.9"
+                  },
+                  {
+                      "tool":  "python-3.14",
+                      "output":  "Python 3.14.6"
+                  }
+              ],
+    "vs_root":  "C:\\Program Files\\Microsoft Visual Studio\\18\\Community",
+    "cuda_path":  "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.3",
+    "top_processes_by_ws":  [
+                                {
+                                    "name":  "Memory Compression",
+                                    "id":  3816,
+                                    "ws_mb":  6352.1
+                                },
+                                {
+                                    "name":  "vmmemWSL",
+                                    "id":  20344,
+                                    "ws_mb":  2072.1
+                                },
+                                {
+                                    "name":  "firefox",
+                                    "id":  18932,
+                                    "ws_mb":  1211
+                                },
+                                {
+                                    "name":  "firefox",
+                                    "id":  36840,
+                                    "ws_mb":  1141.8
+                                },
+                                {
+                                    "name":  "dwm",
+                                    "id":  1328,
+                                    "ws_mb":  731.8
+                                },
+                                {
+                                    "name":  "Taskmgr",
+                                    "id":  23736,
+                                    "ws_mb":  693
+                                },
+                                {
+                                    "name":  "JDownloader2",
+                                    "id":  36560,
+                                    "ws_mb":  692.2
+                                },
+                                {
+                                    "name":  "ProtonVPN.Client",
+                                    "id":  16564,
+                                    "ws_mb":  689.8
+                                },
+                                {
+                                    "name":  "firefox",
+                                    "id":  40468,
+                                    "ws_mb":  688.4
+                                },
+                                {
+                                    "name":  "firefox",
+                                    "id":  36236,
+                                    "ws_mb":  610.3
+                                },
+                                {
+                                    "name":  "firefox",
+                                    "id":  22836,
+                                    "ws_mb":  608.6
+                                },
+                                {
+                                    "name":  "firefox",
+                                    "id":  29208,
+                                    "ws_mb":  588.2
+                                },
+                                {
+                                    "name":  "opencode",
+                                    "id":  3304,
+                                    "ws_mb":  581.9
+                                },
+                                {
+                                    "name":  "firefox",
+                                    "id":  44012,
+                                    "ws_mb":  577.9
+                                },
+                                {
+                                    "name":  "firefox",
+                                    "id":  47932,
+                                    "ws_mb":  516.5
+                                }
+                            ]
+}

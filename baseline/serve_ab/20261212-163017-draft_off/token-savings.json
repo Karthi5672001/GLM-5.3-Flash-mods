@@ -1,0 +1,38 @@
+{
+ "since": 1797093133.271326,
+ "models": {
+  "config.json": {
+   "since": 1797093133.271358,
+   "bands": {
+    "base": {
+     "input": 94,
+     "cached": 34,
+     "output": 800,
+     "requests": 4
+    },
+    "peak": {
+     "input": 0,
+     "cached": 0,
+     "output": 0,
+     "requests": 0
+    }
+   },
+   "model": "glm-5.3-flash",
+   "quant": "Maya-S"
+  }
+ },
+ "prices": {},
+ "usage": {
+  "since": 1797093133.2713633,
+  "days": {
+   "2026-12-12": {
+    "api\tglm-5.3-flash\tbrowser": [
+     128,
+     34,
+     800,
+     4
+    ]
+   }
+  }
+ }
+}

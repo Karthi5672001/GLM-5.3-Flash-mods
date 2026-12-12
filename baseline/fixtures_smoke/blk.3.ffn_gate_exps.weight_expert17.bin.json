@@ -1,0 +1,18 @@
+{
+ "tensor": "blk.3.ffn_gate_exps.weight",
+ "role": "ffn_gate_exps",
+ "layer": "3",
+ "expert_id": 17,
+ "dims_stored_order": [
+  4096,
+  2048,
+  288
+ ],
+ "quant_type": "IQ2_XXS",
+ "shard_file": "GLM-5.3-Flash-Maya-S-v2-IQ2_XXS-00001-of-00003.gguf",
+ "file_offset": 2838711136,
+ "byte_length": 2162688,
+ "sha256": "d8e95f9a990564bc0989f61aece18892805abc3b0bb5f0f0e2fd95d0fe28e42c",
+ "file": "blk.3.ffn_gate_exps.weight_expert17.bin",
+ "row_range": null
+}

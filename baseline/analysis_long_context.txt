@@ -1,0 +1,46 @@
+=== LONG-CONTEXT MATRIX (DONE-line rates) ===
+   8192 tok stock  prefill=3165.9 tok/s (prompt_ms=2587.6) decode=32.342 tok/s (decode_ms=7915.4) hit=55.36% slotsV=3049 slotsR=10255
+   8192 tok combo  prefill=3164.6 tok/s (prompt_ms=2588.6) decode=33.626 tok/s (decode_ms=7613.2) hit=55.45% slotsV=3049 slotsR=10895
+  32768 tok stock  prefill=3464.2 tok/s (prompt_ms=9459.1) decode=32.447 tok/s (decode_ms=7889.8) hit=56.88% slotsV=2976 slotsR=10328
+  32768 tok combo  prefill=3441.6 tok/s (prompt_ms=9521.1) decode=32.792 tok/s (decode_ms=7806.9) hit=54.78% slotsV=3004 slotsR=10826
+ 131072 tok stock  prefill=3508.5 tok/s (prompt_ms=37358.0) decode=29.195 tok/s (decode_ms=8768.5) hit=53.5% slotsV=2957 slotsR=10389
+ 131072 tok combo  prefill=3520.1 tok/s (prompt_ms=37235.3) decode=30.284 tok/s (decode_ms=8453.2) hit=48.22% slotsV=2957 slotsR=10700
+
+=== ALL BATCHES (first run of each summary.json) ===
+20261211-120137  dec=4.488 prefill=18.4 hit=59.7 slotsV=2813
+20261212-033431  dec=16.613 prefill=259.2 hit=50.88 slotsV=1640
+20261212-151611  dec=35.154 prefill=463.4 hit=67.43 slotsV=3030
+20261212-151735  dec=35.366 prefill=465.5 hit=67.72 slotsV=3027
+20261212-151837  dec=42.7 prefill=462.9 hit=74.03 slotsV=3036
+20261212-151942  dec=37.587 prefill=463.1 hit=74.32 slotsV=3036
+20261212-152045  dec=36.895 prefill=470.4 hit=74.38 slotsV=3036
+20261212-152148  dec=37.245 prefill=466.8 hit=74.32 slotsV=3030
+20261212-152249  dec=35.417 prefill=464.3 hit=68.98 slotsV=3022
+20261212-154019  dec=34.9 prefill=469.0 hit=67.71 slotsV=3029
+20261212-155752  dec=38.026 prefill=467.7 hit=67.15 slotsV=2978
+20261212-160830  dec=34.89 prefill=463.1 hit=67.72 slotsV=3026
+20261212-161039  dec=34.878 prefill=459.3 hit=67.71 slotsV=3029
+20261212-161411  dec=33.406 prefill=461.2 hit=67.72 slotsV=3027
+20261212-161528  dec=33.213 prefill=462.2 hit=67.15 slotsV=2978
+20261212-163722  dec=37.908 prefill=458.1 hit=67.15 slotsV=2978
+20261212-163911  dec=37.301 prefill=466.9 hit=73.06 slotsV=2940
+20261212-164124  dec=34.082 prefill=464.8 hit=67.4 slotsV=3020
+20261212-164402  dec=30.147 prefill=169.0 hit=60.15 slotsV=3021
+20261212-164503  dec=29.743 prefill=171.2 hit=55.65 slotsV=2982
+20261212-164600  dec=28.956 prefill=211.7 hit=54.14 slotsV=3021
+20261212-164659  dec=28.914 prefill=215.9 hit=53.96 slotsV=2982
+20261212-165333  dec=35.808 prefill=464.1 hit=67.5 slotsV=2978
+20261212-165446  dec=42.019 prefill=468.3 hit=68.76 slotsV=2978
+20261212-165555  dec=45.46 prefill=462.9 hit=73.75 slotsV=2978
+20261212-170459  dec=32.416 prefill=168.7 hit=57.78 slotsV=2978
+20261212-170558  dec=34.138 prefill=167.7 hit=56.62 slotsV=2978
+20261212-170653  dec=31.763 prefill=213.2 hit=54.6 slotsV=3025
+20261212-170750  dec=31.221 prefill=213.2 hit=47.96 slotsV=3003
+20261212-171411  dec=44.615 prefill=463.0 hit=72.58 slotsV=2976
+20261212-171620  dec=37.001 prefill=170.0 hit=61.06 slotsV=2976
+20261212-171840  dec=32.342 prefill=3165.9 hit=55.36 slotsV=3049
+20261212-171937  dec=33.626 prefill=3164.6 hit=55.45 slotsV=3049
+20261212-172035  dec=32.447 prefill=3464.2 hit=56.88 slotsV=2976
+20261212-172140  dec=32.792 prefill=3441.6 hit=54.78 slotsV=3004
+20261212-172244  dec=29.195 prefill=3508.5 hit=53.5 slotsV=2957
+20261212-172419  dec=30.284 prefill=3520.1 hit=48.22 slotsV=2957

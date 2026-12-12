@@ -1,0 +1,18 @@
+# Reference clone + generated setup artifacts (recreate via EXPORT_README.md)
+project-maya/
+Maya-data/
+# Regenerable data (recapture/regenerate commands in EXPORT_README.md)
+baseline/ffnn_captures/
+baseline/iq_fixture.gguf
+*.nsys-rep
+*.sqlite
+# Raw per-run logs (summaries kept)
+baseline/*.log
+baseline/*/run*/
+baseline/multiturn/*/server_*.log
+baseline/multiturn/*/engine.log
+baseline/serve_ab/*/server_*.log
+baseline/serve_ab/*/engine.log
+
+__pycache__/
+*.pyc

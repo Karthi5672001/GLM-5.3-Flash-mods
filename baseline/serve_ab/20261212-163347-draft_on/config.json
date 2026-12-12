@@ -1,0 +1,58 @@
+﻿{
+    "exe":  "C:\\Users\\Karthi\\GLM_5_3_Flash_Maya_inference\\project-maya\\build\\maya.exe",
+    "args":  [
+                 "--glm-pack",
+                 "K:\\LM Studio\\peasantsmith\\GLM-5.3-Flash-Maya-GGUF\\pack",
+                 "--max-context",
+                 "32768",
+                 "--expert-cache",
+                 "auto",
+                 "--prefill",
+                 "auto",
+                 "--kv-streaming",
+                 "on",
+                 "--expert-profile",
+                 "C:\\Users\\Karthi\\GLM_5_3_Flash_Maya_inference\\project-maya\\data\\expert-profile-glm.bin",
+                 "--ablate",
+                 "C:\\Users\\Karthi\\GLM_5_3_Flash_Maya_inference\\Maya-data\\models\\refusal-directions\\GLM-5.3-Flash-refusal-direction.gguf",
+                 "--ablate-default",
+                 "off"
+             ],
+    "cwd":  "C:\\Users\\Karthi\\GLM_5_3_Flash_Maya_inference\\project-maya",
+    "tokenizer":  "K:\\LM Studio\\peasantsmith\\GLM-5.3-Flash-Maya-GGUF\\pack\\tokenizer",
+    "model_name":  "glm-5.3-flash",
+    "gpu":  [
+                0
+            ],
+    "sampling":  {
+                     "temperature":  1.0,
+                     "top_p":  0.95
+                 },
+    "reasoning_effort":  "max",
+    "lib_dirs":  [
+                     "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.3\\bin",
+                     "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.3\\bin\\x64"
+                 ],
+    "port":  8080,
+    "vision":  {
+                   "exe":  "C:\\Users\\Karthi\\GLM_5_3_Flash_Maya_inference\\project-maya\\build-vision\\bin\\maya-vision.exe",
+                   "mmproj":  "K:\\LM Studio\\peasantsmith\\GLM-5.3-Flash-Maya-GGUF\\vision\\mmproj-GLM-5.3-Flash-F16.gguf",
+                   "model":  "K:\\LM Studio\\peasantsmith\\GLM-5.3-Flash-Maya-GGUF\\vision\\GLM-5.3-Flash-vocab.gguf",
+                   "gpu":  true
+               },
+    "log":  "C:\\Users\\Karthi\\GLM_5_3_Flash_Maya_inference\\baseline\\serve_ab\\20261212-163347-draft_on\\engine.log",
+    "installer":  {
+                      "models_dir":  "C:\\Users\\Karthi\\GLM_5_3_Flash_Maya_inference\\Maya-data\\models",
+                      "quant":  "Maya-S-v2-IQ2_XXS",
+                      "gguf":  "K:\\LM Studio\\peasantsmith\\GLM-5.3-Flash-Maya-GGUF\\GLM-5.3-Flash-Maya-S-v2-IQ2_XXS-00001-of-00003.gguf",
+                      "gguf_dir":  "K:\\LM Studio\\peasantsmith\\GLM-5.3-Flash-Maya-GGUF",
+                      "draft":  "mtp",
+                      "written":  "2026-12-11 11:46",
+                      "ablate":  "loaded"
+                  },
+    "ablate":  {
+                   "file":  "C:\\Users\\Karthi\\GLM_5_3_Flash_Maya_inference\\Maya-data\\models\\refusal-directions\\GLM-5.3-Flash-refusal-direction.gguf",
+                   "model":  "GLM-5.3-Flash",
+                   "fitted_on":  "Maya-S24"
+               }
+}

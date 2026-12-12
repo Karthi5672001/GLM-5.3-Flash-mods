@@ -1,0 +1,159 @@
+{
+ "batch": "baseline\\20261211-120137",
+ "runs": [
+  {
+   "run_id": "run01",
+   "timestamp": "2026-12-11T12:01:39.0709064+00:00",
+   "git_commit": "f509cbac066915541aa2779a9df7030114a7dbdf",
+   "engine_build_id": null,
+   "prompt_file": "prompts\\prompt_a.txt",
+   "prompt_sha256": "f3560c64e6828afd46ead2fd14f4a69e7e8ac625132f5cafc8af98ae73945176",
+   "prompt_tokens": 96,
+   "gen_tokens": 32,
+   "greedy": true,
+   "load_s": null,
+   "ttft_s": null,
+   "prefill_tok_s": 19.0,
+   "decode_tok_s": 4.49,
+   "inter_token_p50_ms": null,
+   "inter_token_p95_ms": null,
+   "inter_token_p99_ms": null,
+   "output_sha256": "2ec5bd40999b9e0cd915f7e339e5eadf1e76bf47e1abf14eea13297f4c1f0dcd",
+   "first_divergence_vs_first_run": null,
+   "peak_vram_mb": 30617.0,
+   "peak_ram_used_gb": 44.84,
+   "commit_peak_used_gb": 100.57,
+   "gpu_power_w_max": 151.74,
+   "gpu_temp_c_max": 30.7,
+   "wall_s": 49.45,
+   "exit_code": null,
+   "env_snapshot_ref": "baseline\\20261211-120137\\environment.json",
+   "pagefile_config": [],
+   "free_ram_before_gb": 55.64,
+   "done_gen_tokens": 32,
+   "done_prompt_ms": 5229.6,
+   "done_decode_ms": 7129.5,
+   "decode_tok_s_from_done": 4.488,
+   "stat_ms_per_tok": 222.8,
+   "decode_tok_s_stat": 4.49,
+   "vram_hit_pct": 59.7,
+   "ram_fetches_per_tok": 0.44,
+   "disk_reads_per_tok": 130.44,
+   "disk_waits_per_tok": 38.34,
+   "disk_ms_per_tok": 121.62,
+   "promotions_per_tok": 87.44,
+   "cpu_lane_per_tok": 0.0,
+   "cpu_lane_ms_per_tok": 0.0,
+   "tier_expert_slots": 2813,
+   "tier_vram_slots": 2813,
+   "tier_vram_gb": 18.6,
+   "tier_ram_slots": 32,
+   "tier_ram_gb": 0.2,
+   "prof_ms_per_tok": {
+    "moe_fetch": {
+     "ms_per_tok": 212.822,
+     "pct": 93.4
+    },
+    "kda_proj_mv": {
+     "ms_per_tok": 2.798,
+     "pct": 1.2
+    },
+    "moe_gate_up": {
+     "ms_per_tok": 1.464,
+     "pct": 0.6
+    },
+    "router_shexp_mv": {
+     "ms_per_tok": 1.428,
+     "pct": 0.6
+    },
+    "kda_out_mv": {
+     "ms_per_tok": 1.082,
+     "pct": 0.5
+    },
+    "moe_down": {
+     "ms_per_tok": 1.012,
+     "pct": 0.4
+    },
+    "moe_wait": {
+     "ms_per_tok": 0.959,
+     "pct": 0.4
+    },
+    "moe_route": {
+     "ms_per_tok": 0.925,
+     "pct": 0.4
+    },
+    "dsa_out_mv": {
+     "ms_per_tok": 0.784,
+     "pct": 0.3
+    },
+    "hc_ffn": {
+     "ms_per_tok": 0.527,
+     "pct": 0.2
+    },
+    "dsa_proj_mv": {
+     "ms_per_tok": 0.526,
+     "pct": 0.2
+    },
+    "hc_attn": {
+     "ms_per_tok": 0.517,
+     "pct": 0.2
+    },
+    "kda_rec": {
+     "ms_per_tok": 0.448,
+     "pct": 0.2
+    },
+    "kda_prep": {
+     "ms_per_tok": 0.441,
+     "pct": 0.2
+    },
+    "dsa_q_mv": {
+     "ms_per_tok": 0.408,
+     "pct": 0.2
+    },
+    "mla_out": {
+     "ms_per_tok": 0.335,
+     "pct": 0.1
+    },
+    "mla_attend": {
+     "ms_per_tok": 0.264,
+     "pct": 0.1
+    },
+    "dsa_prep": {
+     "ms_per_tok": 0.245,
+     "pct": 0.1
+    },
+    "mla_q_abs": {
+     "ms_per_tok": 0.237,
+     "pct": 0.1
+    },
+    "dense_gu_mv": {
+     "ms_per_tok": 0.19,
+     "pct": 0.1
+    },
+    "moe_cpu_wait": {
+     "ms_per_tok": 0.173,
+     "pct": 0.1
+    },
+    "dsa_select": {
+     "ms_per_tok": 0.14,
+     "pct": 0.1
+    },
+    "dense_down_mv": {
+     "ms_per_tok": 0.116,
+     "pct": 0.1
+    },
+    "dense_swiglu": {
+     "ms_per_tok": 0.017,
+     "pct": 0.0
+    },
+    "hc_post_end": {
+     "ms_per_tok": 0.004,
+     "pct": 0.0
+    }
+   }
+  }
+ ],
+ "warm_decode_median_tok_s": 4.49,
+ "warm_decode_min_tok_s": 4.49,
+ "warm_decode_max_tok_s": 4.49
+}

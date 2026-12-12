@@ -1,0 +1,270 @@
+diff --git a/include/maya/kernels/glm_fast.hpp b/include/maya/kernels/glm_fast.hpp
+index 53207df4..00cd1996 100644
+--- a/include/maya/kernels/glm_fast.hpp
++++ b/include/maya/kernels/glm_fast.hpp
+@@ -310,6 +310,7 @@ struct MoeDev {
+     float* plan_w = nullptr;                   // [8]
+     int* plan_id = nullptr;                    // [8]
+     unsigned long long* fetch_src = nullptr;   // [8] host-mapped source (0 = nothing to fetch for entry i)
++    int gu_mode = 0;   // K1 experiment: moe_gate_up entry filter (0 = all, 1 = resident-only (fetch_src==0), 2 = fetched-only (fetch_src!=0))
+     unsigned long long* pf_src = nullptr;      // [8] the NEXT layer's predicted experts being prefetched: source,
+     unsigned long long* pf_dst = nullptr;      // [8] ... their (claimed spare) slot,
+     int* pf_n = nullptr;                       // ... and how many (the side-stream fetch kernel reads these)
+@@ -542,6 +543,8 @@ void moe_pf_wait(const unsigned int* need, const unsigned int* flag, cudaStream_
+ void moe_wait(const MoeDev& d, int n_embd, cudaStream_t s);
+ /// Copies every planned expert with a fetch source from the RAM tier (host-mapped) into its VRAM slot.
+ void moe_fetch(const MoeDev& d, int k, size_t blob_bytes, cudaStream_t s);
++/// K1-split experiment: copy only [off_bytes, off_bytes+len_bytes) of each planned expert blob.
++void moe_fetch_range(const MoeDev& d, int k, size_t off_bytes, size_t len_bytes, cudaStream_t s, int part_mask = 7);
+ /// Batched window PCIe fetch: copies every non-zero fetch_src[i] -> plan_ptr[i] (0 <= i < n_ent) in one launch.
+ void moe_fetch_win(const unsigned long long* fetch_src, const unsigned long long* plan_ptr, int n_ent,
+                    size_t blob_bytes, cudaStream_t s, int max_blocks = 0);
+@@ -559,7 +562,8 @@ void moe_cpu_wait_rows(const CpuWaitRows& w, int n, int n_embd, cudaStream_t s);
+ /// The routed gate/up rows of the planned (resident) experts, the clamped swiglu, the q8_1 of h; and (sh_down and
+ /// sh_out given) the shared expert's down rows over its h in sh_hq into sh_out, by extra blocks of the same launch.
+ void moe_gate_up(int gu_type, const MoeDev& d, int k, int n_embd, int n_ff, float limit, const void* xq, void* hq,
+-                 const void* sh_down, int sh_type, const void* sh_hq, int n_ff_sh, float* sh_out, cudaStream_t s);
++                 const void* sh_down, int sh_type, const void* sh_hq, int n_ff_sh, float* sh_out, cudaStream_t s,
++                 int fetch_mode = 0);
+ /// out[r] = (sum_i w_i * down_i(r) . h_i over the resident experts) [+ cpu_part[r]] + sh_out[r] (when given).
+ /// down_off = the byte offset of the down rows inside an expert blob ([gate | up | down]).
+ void moe_down(int d_type, const MoeDev& d, int k, int n_embd, int n_ff, size_t down_off, const void* hq,
+diff --git a/maya.py b/maya.py
+index 262032c6..5b3a4027 100755
+--- a/maya.py
++++ b/maya.py
+@@ -6487,7 +6487,7 @@ def busy_gpus(cfg: dict) -> list:
+ 
+ # The most a GPU's memory in use can be and still be a display's and the desktop's (#794): 1.5 GiB.  More, and a
+ # measurement asked for by name still refuses, as it does for a Maya engine on the GPU
+-DISPLAY_MIB = 1536
++DISPLAY_MIB = 3072  # EXP-ONLY (calibrate on display-active desktop): stock 1536 unreachable with browsers open
+ 
+ # Maya's engines as the GPU's process list names them (and the names they had before the rename)
+ ENGINE_PROCESSES = ("maya", "maya-ds4", "maya-mm3", "maya-hy4", "maya-ik2", "maya-ling", "maya-glm-helper", "strata", "strata-ds4")
+diff --git a/src/core/glm_fast_path.cu b/src/core/glm_fast_path.cu
+index 8d635e4e..d91e3fb4 100644
+--- a/src/core/glm_fast_path.cu
++++ b/src/core/glm_fast_path.cu
+@@ -16,6 +16,7 @@
+ // slot while it is overwritten: the device is parked in that layer's wait kernel, the layer's
+ // resident experts are excluded, and every other layer's slots are untouched.
+ #include "glm_fast_state.hpp"
++#include "glm_cb_dump.hpp"   // M1 experiment: append/filter seam dumps via glmcb::write
+ #include "vram_late.hpp"   // (#1026: the reserve held for the whole run)
+ #include "glm_dsa_fast.hpp"   // glm-dsa B2.4
+ #include "glm_residual.hpp"   // glm-dsa B2.3
+@@ -7512,10 +7513,7 @@ static void fast_dump(cudaStream_t s, const std::string& name, const float* dev,
+     cudaStreamSynchronize(s);
+     std::vector<float> buf((size_t) n);
+     cudaMemcpy(buf.data(), dev, (size_t) n * sizeof(float), cudaMemcpyDeviceToHost);
+-    if (FILE* f = std::fopen((std::string(dir) + "/" + name + ".f32").c_str(), "wb")) {
+-        std::fwrite(buf.data(), 4, (size_t) n, f);
+-        std::fclose(f);
+-    }
++    glmcb::write(name, buf.data(), (size_t) n * sizeof(float));  // M1: honour GLM_CB_APPEND/GLM_CB_ONLY
+ }
+ 
+ // ---------------------------------------------------------------- the forward
+@@ -7729,6 +7727,19 @@ bool Glm5Model::fast_moe_experts(int il, const MoeIo& io, bool pred, int n_ah, c
+     cudaStream_t s = F->cs;
+     const auto& Ly = F->L[(size_t) il];
+     const int FFs = Ly.ff * g.n_shared;
++    static const bool fetch_overlap_on = [] {   // K1 experiment: resident-first fetch overlap (see baseline/k1_design.md)
++        const char* v = getenv("MAYA_GLM_FETCH_OVERLAP");
++        return v != nullptr && std::atoi(v) != 0;
++    }();
++    static const bool fetch_split_on = [] {   // Phase 3: split-blob fetch (GU range first, down overlapped)
++        const char* v = getenv("MAYA_GLM_FETCH_SPLIT");
++        return v != nullptr && std::atoi(v) != 0;
++    }();
++    static cudaEvent_t ev_down = [] {
++        cudaEvent_t e = nullptr;
++        cudaEventCreateWithFlags(&e, cudaEventDisableTiming);
++        return e;
++    }();
+     // the prefetch list of THIS route lives in the buffer of this layer's parity (the side stream may still
+     // read the previous layer's list while this route writes)
+     gf::MoeDev md = F->md;
+@@ -7771,15 +7782,43 @@ bool Glm5Model::fast_moe_experts(int il, const MoeIo& io, bool pred, int n_ah, c
+     // fetch as one launch (gf::moe_wait_fetch): a batched step makes these launches once a row and layer, mostly empty
+     const bool skip_empty = rows && glmfast::skip_empty_on();
+     const bool empty = F->all_resident || (skip_empty && F->layer_resident(il));
++    bool fetch_overlap_pending = false;   // K1 experiment
++    bool fetch_split_pending = false;     // Phase 3 split-blob experiment
+     if (!empty && skip_empty) {
+         gf::moe_wait_fetch(md, g.n_embd, g.n_exp_used, Ly.blob, s);
+     } else if (!empty) {
+-        if (!F->ram_resident_warm) {
++        if ((fetch_overlap_on || fetch_split_on) && F->max_pf == 0 && !Ly.exl3) {
++            // K1: fetch misses on the side stream; resident experts compute meanwhile (below).
++            // moe_wait first (disk experts' host reads must land before the fetch reads pinned srcs);
++            // ram_resident_warm is a strict load-time mode flag, not needed for safety here.
++            if (!F->ram_resident_warm) {
++                gf::moe_wait(md, g.n_embd, s);
++                if (F->prof_on) F->mark("moe_wait");
++            }
++            cudaEventRecord(F->ev_pred, s);
++            cudaStreamWaitEvent(F->ps, F->ev_pred, 0);
++            if (fetch_split_on && (Ly.down_off % 16 == 0) && Ly.blob >= Ly.down_off) {
++                // Phase 3: GU range first (event ev_pf), then down range (event ev_down) on same side stream.
++                gf::moe_fetch_range(md, g.n_exp_used, 0, Ly.down_off, F->ps, 3);
++                cudaEventRecord(F->ev_pf, F->ps);
++                gf::moe_fetch_range(md, g.n_exp_used, Ly.down_off, Ly.blob - Ly.down_off, F->ps, 4);
++                cudaEventRecord(ev_down, F->ps);
++                fetch_overlap_pending = true;
++                fetch_split_pending = true;
++            } else {
++                gf::moe_fetch(md, g.n_exp_used, Ly.blob, F->ps);
++                cudaEventRecord(F->ev_pf, F->ps);
++                fetch_overlap_pending = true;
++            }
++        } else if (!F->ram_resident_warm) {
+             gf::moe_wait(md, g.n_embd, s);
+             if (F->prof_on) F->mark("moe_wait");
++            gf::moe_fetch(md, g.n_exp_used, Ly.blob, s);
++            if (F->prof_on) F->mark("moe_fetch");
++        } else {
++            gf::moe_fetch(md, g.n_exp_used, Ly.blob, s);
++            if (F->prof_on) F->mark("moe_fetch");
+         }
+-        gf::moe_fetch(md, g.n_exp_used, Ly.blob, s);
+-        if (F->prof_on) F->mark("moe_fetch");
+     }
+     if (pf && pf_at == 1) issue_prefetch();
+     // this layer's own prefetched experts (issued one layer ago) must have landed before they are read
+@@ -7819,9 +7858,21 @@ bool Glm5Model::fast_moe_experts(int il, const MoeIo& io, bool pred, int n_ah, c
+         err = "glm fast: shared expert down";
+         return false;
+     }
+-    gf::moe_gate_up(Ly.gu_type, md, g.n_exp_used, g.n_embd, Ly.ff, g.swiglu_exp, io.xq, F->hq,
+-                    sh_apart ? nullptr : Ly.sh_down.q, Ly.sh_down.type, F->sh_hq, FFs, F->sh_out, s);
+-    if (F->prof_on) F->mark("moe_gate_up");
++    if (fetch_overlap_pending) {
++        // K1: resident experts (+ shared) first, fetched experts after the side-stream fetch lands.
++        gf::moe_gate_up(Ly.gu_type, md, g.n_exp_used, g.n_embd, Ly.ff, g.swiglu_exp, io.xq, F->hq,
++                        sh_apart ? nullptr : Ly.sh_down.q, Ly.sh_down.type, F->sh_hq, FFs, F->sh_out, s, 1);
++        cudaStreamWaitEvent(s, F->ev_pf, 0);
++        if (F->prof_on) F->mark("moe_fetch");
++        gf::moe_gate_up(Ly.gu_type, md, g.n_exp_used, g.n_embd, Ly.ff, g.swiglu_exp, io.xq, F->hq,
++                        nullptr, Ly.sh_down.type, F->sh_hq, FFs, nullptr, s, 2);
++        if (F->prof_on) F->mark("moe_gate_up");
++    } else {
++        gf::moe_gate_up(Ly.gu_type, md, g.n_exp_used, g.n_embd, Ly.ff, g.swiglu_exp, io.xq, F->hq,
++                        sh_apart ? nullptr : Ly.sh_down.q, Ly.sh_down.type, F->sh_hq, FFs, F->sh_out, s);
++        if (F->prof_on) F->mark("moe_gate_up");
++    }
++    if (fetch_split_pending) cudaStreamWaitEvent(s, ev_down, 0);   // Phase 3: down bytes must have landed
+     gf::moe_down(Ly.d_type, md, g.n_exp_used, g.n_embd, Ly.ff, Ly.down_off, F->hq,
+                  Ly.sh_down.q != nullptr ? F->sh_out : nullptr, io.ffn, s);
+     if (F->prof_on) F->mark("moe_down");
+diff --git a/src/kernels/cuda/glm_fast.cu b/src/kernels/cuda/glm_fast.cu
+index 0d3f509a..f87ad03c 100644
+--- a/src/kernels/cuda/glm_fast.cu
++++ b/src/kernels/cuda/glm_fast.cu
+@@ -5120,7 +5120,7 @@ __device__ unsigned int moe_stream_mask(const MoeDev& d) {
+ // it (zephel01/Abyss d626d96).  Block b takes the chunks b modulo their count; with more blocks than chunks each chunk
+ // is split between them.  A bit that never comes gives up after ~60 s like moe_wait.  (Every value deciding this
+ // block's path is the same for all its threads: the __syncthreads below are reached by all or none.)
+-__device__ void moe_stream_copy(const MoeDev& d, int i, const uint8_t* s, uint8_t* t) {
++__device__ void moe_stream_copy(const MoeDev& d, int i, const uint8_t* s, uint8_t* t, int part_mask = 7) {
+     const volatile MoeResponse* r = (const volatile MoeResponse*) d.resp;
+     const int rch = r->s_chunks;
+     const unsigned long long gu = r->s_gu, dn = r->s_dn;
+@@ -5130,6 +5130,7 @@ __device__ void moe_stream_copy(const MoeDev& d, int i, const uint8_t* s, uint8_
+     if (nb <= 0 || sub >= nsub) return;
+     for (int bit = split ? b % nb : b; bit < nb; bit += split ? nb : G) {
+         const int part = bit / rch, c = bit % rch;
++        if ((part_mask >> part & 1) == 0) continue;   // Phase 3 split-blob: only the requested parts (uniform per block)
+         const unsigned long long len = part == 2 ? dn : gu;
+         const unsigned long long piece = ((len + (unsigned long long) rch - 1) / rch + 4095ull) & ~4095ull;
+         const unsigned long long c0 = min(len, (unsigned long long) c * piece), c1 = min(len, c0 + piece);
+@@ -5221,6 +5222,37 @@ __global__ void __launch_bounds__(256) moe_fetch_kernel(MoeDev d, int k, size_t
+     }
+ }
+ 
++// Phase 3 split-blob experiment: byte-range variant. Stream-masked (disk-staged) entries keep
++// the chunked ready-bit path via moe_stream_copy with a part mask (gate=bit0, up=bit1, down=bit2);
++// all other entries take the plain uint4 range copy.
++__global__ void __launch_bounds__(256) moe_fetch_range_kernel(MoeDev d, int k, size_t start16, size_t n16, int part_mask) {
++    __shared__ unsigned long long s_src[8], s_dst[8];
++    __shared__ int s_idx[8];
++    __shared__ int s_nf;
++    __shared__ unsigned int s_sm;
++    if (threadIdx.x == 0) {
++        s_sm = moe_stream_mask(d);
++        int nf = 0;
++        const int lim = k < 8 ? k : 8;
++        for (int i = 0; i < lim; ++i) {
++            const unsigned long long src = d.fetch_src[i];
++            if (src != 0ull) { s_src[nf] = src; s_dst[nf] = d.plan_ptr[i]; s_idx[nf] = i; ++nf; }
++        }
++        s_nf = nf;
++    }
++    __syncthreads();
++    const size_t stride = (size_t) gridDim.x * blockDim.x;
++    const size_t start = blockIdx.x * (size_t) blockDim.x + threadIdx.x;
++    for (int idx = 0; idx < s_nf; ++idx) {
++        const int i = s_idx[idx];
++        if ((s_sm >> i) & 1u) {
++            moe_stream_copy(d, i, (const uint8_t*) s_src[idx], (uint8_t*) s_dst[idx], part_mask);
++            continue;
++        }
++        stream_copy_uint4((const uint4*) s_src[idx] + start16, (uint4*) s_dst[idx] + start16, start, stride, n16);
++    }
++}
++
+ __global__ void __launch_bounds__(256) moe_fetch_win_kernel(const unsigned long long* fetch_src,
+                                                             const unsigned long long* plan_ptr,
+                                                             int n_ent, size_t n16) {
+@@ -5382,6 +5414,12 @@ moe_gate_up_kernel(MoeDev d, int k, int n_embd, int n_ff, float limit,
+         if (sh_out != nullptr) sh_out += (size_t) t * d.mt_out_s;
+     }
+ #endif
++    // K1 experiment: resident/fetched entry split for fetch-overlap scheduling (mt_T==1 token path only)
++    if (d.gu_mode != 0 && d.mt_T == 1 && ei < k && d.fetch_src != nullptr) {
++        const unsigned long long fs = d.fetch_src[ei];
++        if (d.gu_mode == 1 && fs != 0ull) return;
++        if (d.gu_mode == 2 && fs == 0ull) return;
++    }
+     const int lane = threadIdx.x & 31, warp = threadIdx.x >> 5;
+ #if defined(MAYA_USE_HIP)
+     if constexpr (!SPLIT)
+@@ -7980,6 +8018,24 @@ void moe_fetch(const MoeDev& d, int k, size_t blob_bytes, cudaStream_t s) {
+     launch_check("moe_fetch");
+ }
+ 
++void moe_fetch_range(const MoeDev& d, int k, size_t off_bytes, size_t len_bytes, cudaStream_t s, int part_mask) {
++    static int sms = 0;
++    if (sms == 0) {
++        int dev = 0;
++        cudaGetDevice(&dev);
++        cudaDeviceGetAttribute(&sms, cudaDevAttrMultiProcessorCount, dev);
++        if (sms <= 0) sms = 80;
++    }
++    static const int fetch_sms = [] {
++        const char* v = getenv("MAYA_GLM_FETCH_SMS");
++        return v != nullptr ? std::atoi(v) : 0;
++    }();
++    const int blocks = (fetch_sms > 0 && fetch_sms < sms) ? fetch_sms : sms;
++    if ((off_bytes & 15) || (len_bytes & 15)) { moe_fetch(d, k, off_bytes + len_bytes, s); return; }
++    moe_fetch_range_kernel<<<blocks, 256, 0, s>>>(d, k, off_bytes / 16, len_bytes / 16, part_mask);
++    launch_check("moe_fetch_range");
++}
++
+ void moe_fetch_win(const unsigned long long* fetch_src, const unsigned long long* plan_ptr, int n_ent,
+                    size_t blob_bytes, cudaStream_t s, int max_blocks) {
+     if (blob_bytes == 0 || n_ent <= 0) return;
+@@ -8099,9 +8155,11 @@ void launch_expert_down(const MoeDev& d, int k, int n_embd, int n_ff, size_t off
+ #endif
+ 
+ void moe_gate_up(int gu_type, const MoeDev& d_in, int k, int n_embd, int n_ff, float limit, const void* xq, void* hq,
+-                 const void* sh_down, int sh_type, const void* sh_hq, int n_ff_sh, float* sh_out, cudaStream_t s) {
++                 const void* sh_down, int sh_type, const void* sh_hq, int n_ff_sh, float* sh_out, cudaStream_t s,
++                 int fetch_mode) {
+     MoeDev d = d_in;
+     d.skip = g_skip;
++    d.gu_mode = fetch_mode;   // K1 experiment (0 = stock all-entries behaviour)
+ #if defined(MAYA_USE_HIP)
+     const bool tuned = (gu_type == 16 || (gu_type == 22 && gu22_tuned())) && n_embd == 4096 && n_ff == 2048 && rdna3_expert_device(true, gu_type == 22 && gu22_tuned());
+     if (gu_type == 22) note_gu22(tuned, 0);

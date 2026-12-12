@@ -1,0 +1,17 @@
+﻿[
+    {
+        "error":  "{\"error\": {\"type\": \"invalid_request_error\", \"message\": \"\u0027utf-8\u0027 codec can\u0027t decode byte 0xe6 in position 217: invalid continuation byte\"}}",
+        "wall_s":  0.02,
+        "turn":  "turn1_cold32k"
+    },
+    {
+        "error":  "{\"error\": {\"type\": \"invalid_request_error\", \"message\": \"\u0027utf-8\u0027 codec can\u0027t decode byte 0xe6 in position 217: invalid continuation byte\"}}",
+        "wall_s":  0,
+        "turn":  "turn2_append"
+    },
+    {
+        "error":  "{\"error\": {\"type\": \"invalid_request_error\", \"message\": \"\u0027utf-8\u0027 codec can\u0027t decode byte 0xe6 in position 217: invalid continuation byte\"}}",
+        "wall_s":  0,
+        "turn":  "turn3_append"
+    }
+]

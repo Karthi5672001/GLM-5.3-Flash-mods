@@ -1,0 +1,16 @@
+
+NOTICE: Existing SQLite export found: K:\LM Studio\peasantsmith\glm-baseline\nsys\20261212-151437\p2_decode.sqlite
+        It is assumed file was previously exported from: K:\LM Studio\peasantsmith\glm-baseline\nsys\20261212-151437\p2_decode.nsys-rep
+        Consider using --force-export=true if needed.
+
+Processing [K:\LM Studio\peasantsmith\glm-baseline\nsys\20261212-151437\p2_decode.sqlite] with [C:\Program Files\NVIDIA Corporation\Nsight Systems 2026.1.3\target-windows-x64\reports\cuda_gpu_mem_size_sum.py]... 
+
+ ** CUDA GPU MemOps Summary (by Size) (cuda_gpu_mem_size_sum):
+
+ Total (MB)  Count  Avg (MB)  Med (MB)  Min (MB)  Max (MB)  StdDev (MB)            Operation           
+ ----------  -----  --------  --------  --------  --------  -----------  ------------------------------
+  82242.260  12062     6.818     7.012     0.000   520.397        5.862  [CUDA memcpy Host-to-Device]  
+  69166.812    102   678.106  1073.742     0.000  1073.742      511.072  [CUDA memset]                 
+  11476.647   1719     6.676     7.012     0.000     7.537        1.724  [CUDA memcpy Device-to-Host]  
+   4957.767    736     6.736     7.012     0.002     7.537        1.310  [CUDA memcpy Device-to-Device]
+

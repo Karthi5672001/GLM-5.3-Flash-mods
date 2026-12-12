@@ -1,0 +1,21 @@
+{
+ "tensor": "blk.44.ffn_down_exps.weight",
+ "role": "ffn_down_exps",
+ "layer": "44",
+ "expert_id": 5,
+ "dims_stored_order": [
+  2048,
+  4096,
+  288
+ ],
+ "quant_type": "IQ3_XXS",
+ "shard_file": "GLM-5.3-Flash-Maya-S-v2-IQ2_XXS-00002-of-00003.gguf",
+ "file_offset": 43664734784,
+ "byte_length": 50176,
+ "sha256": "2a3735f764a33f36974271077591ec43d9895c4479b6e3e0eb8d2edbf3dee66f",
+ "file": "blk.44.ffn_down_exps.weight_rows0-64_expert5.bin",
+ "row_range": [
+  0,
+  64
+ ]
+}

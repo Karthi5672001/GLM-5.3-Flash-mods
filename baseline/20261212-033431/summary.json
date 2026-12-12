@@ -1,0 +1,656 @@
+{
+ "batch": "baseline\\20261212-033431",
+ "runs": [
+  {
+   "run_id": "run01_cold",
+   "timestamp": "2026-12-12T03:34:33.8490402+00:00",
+   "git_commit": "f509cbac066915541aa2779a9df7030114a7dbdf",
+   "engine_build_id": null,
+   "prompt_file": "C:\\Users\\Karthi\\GLM_5_3_Flash_Maya_inference\\prompts\\prompt_b.txt",
+   "prompt_sha256": "224aba8a423ad358bc1caaca077a9273754121de51b7ca0b35aa008d1d9a845d",
+   "prompt_tokens": 576,
+   "gen_tokens": 512,
+   "greedy": true,
+   "load_s": null,
+   "ttft_s": null,
+   "prefill_tok_s": 275.0,
+   "decode_tok_s": 16.61,
+   "inter_token_p50_ms": null,
+   "inter_token_p95_ms": null,
+   "inter_token_p99_ms": null,
+   "output_sha256": "62a7ccd5051dd0693ff16e66321ef2abffd44c91e45635a087f5977163357e6a",
+   "first_divergence_vs_first_run": null,
+   "peak_vram_mb": 31749.0,
+   "peak_ram_used_gb": 87.79,
+   "commit_peak_used_gb": 125.43,
+   "gpu_power_w_max": 211.85,
+   "gpu_temp_c_max": 33.39,
+   "wall_s": 103.81,
+   "exit_code": null,
+   "env_snapshot_ref": "baseline\\20261212-033431\\environment.json",
+   "pagefile_config": [
+    {
+     "initial_mb": 0,
+     "name": "c:\\pagefile.sys",
+     "maximum_mb": 0
+    },
+    {
+     "initial_mb": 65536,
+     "name": "k:\\pagefile.sys",
+     "maximum_mb": 65536
+    }
+   ],
+   "free_ram_before_gb": 67.16,
+   "done_gen_tokens": 512,
+   "done_prompt_ms": 2222.1,
+   "done_decode_ms": 30818.4,
+   "decode_tok_s_from_done": 16.613,
+   "stat_ms_per_tok": 60.19,
+   "decode_tok_s_stat": 16.61,
+   "vram_hit_pct": 50.88,
+   "ram_fetches_per_tok": 97.93,
+   "disk_reads_per_tok": 10.86,
+   "disk_waits_per_tok": 10.85,
+   "disk_ms_per_tok": 14.07,
+   "promotions_per_tok": 26.04,
+   "cpu_lane_per_tok": 51.77,
+   "cpu_lane_ms_per_tok": 17.76,
+   "tier_expert_slots": 1640,
+   "tier_vram_slots": 1640,
+   "tier_vram_gb": 10.9,
+   "tier_ram_slots": 8528,
+   "tier_ram_gb": 56.5,
+   "prof_ms_per_tok": {
+    "moe_fetch": {
+     "ms_per_tok": 40.138,
+     "pct": 72.4
+    },
+    "kda_proj_mv": {
+     "ms_per_tok": 2.66,
+     "pct": 4.8
+    },
+    "moe_cpu_wait": {
+     "ms_per_tok": 1.874,
+     "pct": 3.4
+    },
+    "moe_gate_up": {
+     "ms_per_tok": 1.365,
+     "pct": 2.5
+    },
+    "router_shexp_mv": {
+     "ms_per_tok": 1.263,
+     "pct": 2.3
+    },
+    "kda_out_mv": {
+     "ms_per_tok": 1.034,
+     "pct": 1.9
+    },
+    "moe_route": {
+     "ms_per_tok": 0.93,
+     "pct": 1.7
+    },
+    "moe_down": {
+     "ms_per_tok": 0.897,
+     "pct": 1.6
+    },
+    "dsa_out_mv": {
+     "ms_per_tok": 0.736,
+     "pct": 1.3
+    },
+    "moe_wait": {
+     "ms_per_tok": 0.528,
+     "pct": 1.0
+    },
+    "hc_attn": {
+     "ms_per_tok": 0.496,
+     "pct": 0.9
+    },
+    "hc_ffn": {
+     "ms_per_tok": 0.495,
+     "pct": 0.9
+    },
+    "mla_attend": {
+     "ms_per_tok": 0.416,
+     "pct": 0.7
+    },
+    "kda_prep": {
+     "ms_per_tok": 0.376,
+     "pct": 0.7
+    },
+    "dsa_proj_mv": {
+     "ms_per_tok": 0.33,
+     "pct": 0.6
+    },
+    "kda_rec": {
+     "ms_per_tok": 0.327,
+     "pct": 0.6
+    },
+    "dsa_q_mv": {
+     "ms_per_tok": 0.302,
+     "pct": 0.5
+    },
+    "mla_out": {
+     "ms_per_tok": 0.272,
+     "pct": 0.5
+    },
+    "mla_q_abs": {
+     "ms_per_tok": 0.259,
+     "pct": 0.5
+    },
+    "dsa_prep": {
+     "ms_per_tok": 0.225,
+     "pct": 0.4
+    },
+    "dense_gu_mv": {
+     "ms_per_tok": 0.198,
+     "pct": 0.4
+    },
+    "dsa_select": {
+     "ms_per_tok": 0.166,
+     "pct": 0.3
+    },
+    "dense_down_mv": {
+     "ms_per_tok": 0.118,
+     "pct": 0.2
+    },
+    "dense_swiglu": {
+     "ms_per_tok": 0.014,
+     "pct": 0.0
+    },
+    "hc_post_end": {
+     "ms_per_tok": 0.004,
+     "pct": 0.0
+    }
+   }
+  },
+  {
+   "run_id": "run02",
+   "timestamp": "2026-12-12T03:36:17.6700976+00:00",
+   "git_commit": "f509cbac066915541aa2779a9df7030114a7dbdf",
+   "engine_build_id": null,
+   "prompt_file": "C:\\Users\\Karthi\\GLM_5_3_Flash_Maya_inference\\prompts\\prompt_b.txt",
+   "prompt_sha256": "224aba8a423ad358bc1caaca077a9273754121de51b7ca0b35aa008d1d9a845d",
+   "prompt_tokens": 576,
+   "gen_tokens": 512,
+   "greedy": true,
+   "load_s": null,
+   "ttft_s": null,
+   "prefill_tok_s": 263.0,
+   "decode_tok_s": 19.46,
+   "inter_token_p50_ms": null,
+   "inter_token_p95_ms": null,
+   "inter_token_p99_ms": null,
+   "output_sha256": "3a8899fc933d0d799ab3e31b783c08f44744b54ae23e1c6dbd73d08d6b5a2928",
+   "first_divergence_vs_first_run": 4,
+   "peak_vram_mb": 31759.0,
+   "peak_ram_used_gb": 88.53,
+   "commit_peak_used_gb": 127.76,
+   "gpu_power_w_max": 222.15,
+   "gpu_temp_c_max": 34.91,
+   "wall_s": 90.79,
+   "exit_code": null,
+   "env_snapshot_ref": "baseline\\20261212-033431\\environment.json",
+   "pagefile_config": [
+    {
+     "initial_mb": 0,
+     "name": "c:\\pagefile.sys",
+     "maximum_mb": 0
+    },
+    {
+     "initial_mb": 65536,
+     "name": "k:\\pagefile.sys",
+     "maximum_mb": 65536
+    }
+   ],
+   "free_ram_before_gb": 67.16,
+   "done_gen_tokens": 512,
+   "done_prompt_ms": 2436.6,
+   "done_decode_ms": 26307.2,
+   "decode_tok_s_from_done": 19.462,
+   "stat_ms_per_tok": 51.38,
+   "decode_tok_s_stat": 19.46,
+   "vram_hit_pct": 59.76,
+   "ram_fetches_per_tok": 82.55,
+   "disk_reads_per_tok": 8.27,
+   "disk_waits_per_tok": 9.01,
+   "disk_ms_per_tok": 9.41,
+   "promotions_per_tok": 24.13,
+   "cpu_lane_per_tok": 40.32,
+   "cpu_lane_ms_per_tok": 13.9,
+   "tier_expert_slots": 1648,
+   "tier_vram_slots": 1648,
+   "tier_vram_gb": 10.9,
+   "tier_ram_slots": 8567,
+   "tier_ram_gb": 56.7,
+   "prof_ms_per_tok": {
+    "moe_fetch": {
+     "ms_per_tok": 29.589,
+     "pct": 63.7
+    },
+    "kda_proj_mv": {
+     "ms_per_tok": 2.78,
+     "pct": 6.0
+    },
+    "moe_cpu_wait": {
+     "ms_per_tok": 1.95,
+     "pct": 4.2
+    },
+    "router_shexp_mv": {
+     "ms_per_tok": 1.636,
+     "pct": 3.5
+    },
+    "moe_gate_up": {
+     "ms_per_tok": 1.469,
+     "pct": 3.2
+    },
+    "kda_out_mv": {
+     "ms_per_tok": 1.057,
+     "pct": 2.3
+    },
+    "moe_route": {
+     "ms_per_tok": 0.977,
+     "pct": 2.1
+    },
+    "moe_down": {
+     "ms_per_tok": 0.968,
+     "pct": 2.1
+    },
+    "dsa_out_mv": {
+     "ms_per_tok": 0.816,
+     "pct": 1.8
+    },
+    "moe_wait": {
+     "ms_per_tok": 0.657,
+     "pct": 1.4
+    },
+    "hc_attn": {
+     "ms_per_tok": 0.53,
+     "pct": 1.1
+    },
+    "hc_ffn": {
+     "ms_per_tok": 0.503,
+     "pct": 1.1
+    },
+    "mla_attend": {
+     "ms_per_tok": 0.455,
+     "pct": 1.0
+    },
+    "dsa_proj_mv": {
+     "ms_per_tok": 0.434,
+     "pct": 0.9
+    },
+    "kda_prep": {
+     "ms_per_tok": 0.415,
+     "pct": 0.9
+    },
+    "dsa_q_mv": {
+     "ms_per_tok": 0.357,
+     "pct": 0.8
+    },
+    "kda_rec": {
+     "ms_per_tok": 0.347,
+     "pct": 0.7
+    },
+    "mla_out": {
+     "ms_per_tok": 0.346,
+     "pct": 0.7
+    },
+    "dsa_prep": {
+     "ms_per_tok": 0.317,
+     "pct": 0.7
+    },
+    "mla_q_abs": {
+     "ms_per_tok": 0.288,
+     "pct": 0.6
+    },
+    "dsa_select": {
+     "ms_per_tok": 0.222,
+     "pct": 0.5
+    },
+    "dense_gu_mv": {
+     "ms_per_tok": 0.209,
+     "pct": 0.4
+    },
+    "dense_down_mv": {
+     "ms_per_tok": 0.119,
+     "pct": 0.3
+    },
+    "dense_swiglu": {
+     "ms_per_tok": 0.012,
+     "pct": 0.0
+    },
+    "hc_post_end": {
+     "ms_per_tok": 0.005,
+     "pct": 0.0
+    }
+   }
+  },
+  {
+   "run_id": "run03",
+   "timestamp": "2026-12-12T03:37:48.4691769+00:00",
+   "git_commit": "f509cbac066915541aa2779a9df7030114a7dbdf",
+   "engine_build_id": null,
+   "prompt_file": "C:\\Users\\Karthi\\GLM_5_3_Flash_Maya_inference\\prompts\\prompt_b.txt",
+   "prompt_sha256": "224aba8a423ad358bc1caaca077a9273754121de51b7ca0b35aa008d1d9a845d",
+   "prompt_tokens": 576,
+   "gen_tokens": 512,
+   "greedy": true,
+   "load_s": null,
+   "ttft_s": null,
+   "prefill_tok_s": 208.0,
+   "decode_tok_s": 16.51,
+   "inter_token_p50_ms": null,
+   "inter_token_p95_ms": null,
+   "inter_token_p99_ms": null,
+   "output_sha256": "cab59d168cfd47af8e5c98c2317079a5a5018b1b71f697d755fbb113d637b7f7",
+   "first_divergence_vs_first_run": 4,
+   "peak_vram_mb": 31881.0,
+   "peak_ram_used_gb": 93.56,
+   "commit_peak_used_gb": 139.07,
+   "gpu_power_w_max": 223.87,
+   "gpu_temp_c_max": 35.29,
+   "wall_s": 84.02,
+   "exit_code": null,
+   "env_snapshot_ref": "baseline\\20261212-033431\\environment.json",
+   "pagefile_config": [
+    {
+     "initial_mb": 0,
+     "name": "c:\\pagefile.sys",
+     "maximum_mb": 0
+    },
+    {
+     "initial_mb": 65536,
+     "name": "k:\\pagefile.sys",
+     "maximum_mb": 65536
+    }
+   ],
+   "free_ram_before_gb": 67.16,
+   "done_gen_tokens": 512,
+   "done_prompt_ms": 3035.9,
+   "done_decode_ms": 31007.3,
+   "decode_tok_s_from_done": 16.512,
+   "stat_ms_per_tok": 60.56,
+   "decode_tok_s_stat": 16.51,
+   "vram_hit_pct": 66.54,
+   "ram_fetches_per_tok": 75.28,
+   "disk_reads_per_tok": 13.55,
+   "disk_waits_per_tok": 10.38,
+   "disk_ms_per_tok": 14.2,
+   "promotions_per_tok": 24.85,
+   "cpu_lane_per_tok": 20.79,
+   "cpu_lane_ms_per_tok": 7.05,
+   "tier_expert_slots": 2218,
+   "tier_vram_slots": 2218,
+   "tier_vram_gb": 14.7,
+   "tier_ram_slots": 7091,
+   "tier_ram_gb": 47.0,
+   "prof_ms_per_tok": {
+    "moe_fetch": {
+     "ms_per_tok": 36.639,
+     "pct": 66.2
+    },
+    "kda_proj_mv": {
+     "ms_per_tok": 2.745,
+     "pct": 5.0
+    },
+    "moe_down": {
+     "ms_per_tok": 2.015,
+     "pct": 3.6
+    },
+    "moe_gate_up": {
+     "ms_per_tok": 1.978,
+     "pct": 3.6
+    },
+    "router_shexp_mv": {
+     "ms_per_tok": 1.893,
+     "pct": 3.4
+    },
+    "moe_route": {
+     "ms_per_tok": 1.069,
+     "pct": 1.9
+    },
+    "kda_out_mv": {
+     "ms_per_tok": 1.065,
+     "pct": 1.9
+    },
+    "dsa_out_mv": {
+     "ms_per_tok": 0.923,
+     "pct": 1.7
+    },
+    "moe_wait": {
+     "ms_per_tok": 0.79,
+     "pct": 1.4
+    },
+    "dsa_proj_mv": {
+     "ms_per_tok": 0.684,
+     "pct": 1.2
+    },
+    "mla_attend": {
+     "ms_per_tok": 0.675,
+     "pct": 1.2
+    },
+    "moe_cpu_wait": {
+     "ms_per_tok": 0.571,
+     "pct": 1.0
+    },
+    "dsa_prep": {
+     "ms_per_tok": 0.563,
+     "pct": 1.0
+    },
+    "mla_out": {
+     "ms_per_tok": 0.529,
+     "pct": 1.0
+    },
+    "hc_attn": {
+     "ms_per_tok": 0.524,
+     "pct": 0.9
+    },
+    "dsa_q_mv": {
+     "ms_per_tok": 0.516,
+     "pct": 0.9
+    },
+    "hc_ffn": {
+     "ms_per_tok": 0.512,
+     "pct": 0.9
+    },
+    "kda_prep": {
+     "ms_per_tok": 0.437,
+     "pct": 0.8
+    },
+    "kda_rec": {
+     "ms_per_tok": 0.376,
+     "pct": 0.7
+    },
+    "mla_q_abs": {
+     "ms_per_tok": 0.316,
+     "pct": 0.6
+    },
+    "dsa_select": {
+     "ms_per_tok": 0.234,
+     "pct": 0.4
+    },
+    "dense_gu_mv": {
+     "ms_per_tok": 0.199,
+     "pct": 0.4
+    },
+    "dense_down_mv": {
+     "ms_per_tok": 0.119,
+     "pct": 0.2
+    },
+    "dense_swiglu": {
+     "ms_per_tok": 0.013,
+     "pct": 0.0
+    },
+    "hc_post_end": {
+     "ms_per_tok": 0.004,
+     "pct": 0.0
+    }
+   }
+  },
+  {
+   "run_id": "run04",
+   "timestamp": "2026-12-12T03:39:12.4909473+00:00",
+   "git_commit": "f509cbac066915541aa2779a9df7030114a7dbdf",
+   "engine_build_id": null,
+   "prompt_file": "C:\\Users\\Karthi\\GLM_5_3_Flash_Maya_inference\\prompts\\prompt_b.txt",
+   "prompt_sha256": "224aba8a423ad358bc1caaca077a9273754121de51b7ca0b35aa008d1d9a845d",
+   "prompt_tokens": 576,
+   "gen_tokens": 512,
+   "greedy": true,
+   "load_s": null,
+   "ttft_s": null,
+   "prefill_tok_s": 309.0,
+   "decode_tok_s": 19.19,
+   "inter_token_p50_ms": null,
+   "inter_token_p95_ms": null,
+   "inter_token_p99_ms": null,
+   "output_sha256": "b7c0736704f20bb22612ce240510b676bcaa27c631df877fae11810c101d3b2c",
+   "first_divergence_vs_first_run": 4,
+   "peak_vram_mb": 31408.0,
+   "peak_ram_used_gb": 92.25,
+   "commit_peak_used_gb": 134.01,
+   "gpu_power_w_max": 208.21,
+   "gpu_temp_c_max": 34.91,
+   "wall_s": 82.82,
+   "exit_code": null,
+   "env_snapshot_ref": "baseline\\20261212-033431\\environment.json",
+   "pagefile_config": [
+    {
+     "initial_mb": 0,
+     "name": "c:\\pagefile.sys",
+     "maximum_mb": 0
+    },
+    {
+     "initial_mb": 65536,
+     "name": "k:\\pagefile.sys",
+     "maximum_mb": 65536
+    }
+   ],
+   "free_ram_before_gb": 67.16,
+   "done_gen_tokens": 512,
+   "done_prompt_ms": 2006.4,
+   "done_decode_ms": 26685.4,
+   "decode_tok_s_from_done": 19.187,
+   "stat_ms_per_tok": 52.12,
+   "decode_tok_s_stat": 19.19,
+   "vram_hit_pct": 59.28,
+   "ram_fetches_per_tok": 85.64,
+   "disk_reads_per_tok": 5.42,
+   "disk_waits_per_tok": 7.26,
+   "disk_ms_per_tok": 6.96,
+   "promotions_per_tok": 24.53,
+   "cpu_lane_per_tok": 42.22,
+   "cpu_lane_ms_per_tok": 16.15,
+   "tier_expert_slots": 2218,
+   "tier_vram_slots": 2218,
+   "tier_vram_gb": 14.7,
+   "tier_ram_slots": 8626,
+   "tier_ram_gb": 57.1,
+   "prof_ms_per_tok": {
+    "moe_fetch": {
+     "ms_per_tok": 28.388,
+     "pct": 60.9
+    },
+    "kda_proj_mv": {
+     "ms_per_tok": 2.736,
+     "pct": 5.9
+    },
+    "moe_cpu_wait": {
+     "ms_per_tok": 2.083,
+     "pct": 4.5
+    },
+    "router_shexp_mv": {
+     "ms_per_tok": 2.004,
+     "pct": 4.3
+    },
+    "moe_gate_up": {
+     "ms_per_tok": 1.445,
+     "pct": 3.1
+    },
+    "moe_route": {
+     "ms_per_tok": 1.112,
+     "pct": 2.4
+    },
+    "kda_out_mv": {
+     "ms_per_tok": 1.085,
+     "pct": 2.3
+    },
+    "moe_down": {
+     "ms_per_tok": 0.964,
+     "pct": 2.1
+    },
+    "dsa_out_mv": {
+     "ms_per_tok": 0.857,
+     "pct": 1.8
+    },
+    "moe_wait": {
+     "ms_per_tok": 0.84,
+     "pct": 1.8
+    },
+    "mla_attend": {
+     "ms_per_tok": 0.554,
+     "pct": 1.2
+    },
+    "hc_ffn": {
+     "ms_per_tok": 0.544,
+     "pct": 1.2
+    },
+    "hc_attn": {
+     "ms_per_tok": 0.539,
+     "pct": 1.2
+    },
+    "dsa_proj_mv": {
+     "ms_per_tok": 0.5,
+     "pct": 1.1
+    },
+    "mla_out": {
+     "ms_per_tok": 0.444,
+     "pct": 1.0
+    },
+    "kda_prep": {
+     "ms_per_tok": 0.403,
+     "pct": 0.9
+    },
+    "dsa_prep": {
+     "ms_per_tok": 0.4,
+     "pct": 0.9
+    },
+    "kda_rec": {
+     "ms_per_tok": 0.373,
+     "pct": 0.8
+    },
+    "dsa_q_mv": {
+     "ms_per_tok": 0.343,
+     "pct": 0.7
+    },
+    "dsa_select": {
+     "ms_per_tok": 0.333,
+     "pct": 0.7
+    },
+    "mla_q_abs": {
+     "ms_per_tok": 0.315,
+     "pct": 0.7
+    },
+    "dense_gu_mv": {
+     "ms_per_tok": 0.199,
+     "pct": 0.4
+    },
+    "dense_down_mv": {
+     "ms_per_tok": 0.12,
+     "pct": 0.3
+    },
+    "dense_swiglu": {
+     "ms_per_tok": 0.013,
+     "pct": 0.0
+    },
+    "hc_post_end": {
+     "ms_per_tok": 0.004,
+     "pct": 0.0
+    }
+   }
+  }
+ ],
+ "warm_decode_median_tok_s": 19.19,
+ "warm_decode_min_tok_s": 16.51,
+ "warm_decode_max_tok_s": 19.46
+}

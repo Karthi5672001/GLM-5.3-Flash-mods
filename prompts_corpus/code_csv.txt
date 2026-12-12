@@ -1,0 +1,15 @@
+Write a Python function that parses a CSV file into a list of dictionaries, with type hints and a docstring. The function should handle quoted fields containing commas, skip empty lines, and raise a clear error when the header row is missing. Here is a starting point to continue and complete:
+
+import csv
+from pathlib import Path
+
+def parse_csv(path: Path) -> list[dict[str, str]]:
+    """Parse the CSV file at path into a list of row dictionaries."""
+    with path.open(newline="", encoding="utf-8") as fh:
+        reader = csv.DictReader(fh)
+        if reader.fieldnames is None:
+            raise ValueError("missing header row")
+        rows = []
+        for line_no, row in enumerate(reader, start=2):
+            if row is None or all(v is None or v == "" for v in row.values()):
+                continue

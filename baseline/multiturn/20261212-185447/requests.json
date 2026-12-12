@@ -1,0 +1,23 @@
+﻿[
+    {
+        "completion_tokens":  256,
+        "finish":  "length",
+        "prompt_tokens":  32862,
+        "wall_s":  17.74,
+        "turn":  "turn1_cold32k"
+    },
+    {
+        "completion_tokens":  122,
+        "finish":  "stop",
+        "prompt_tokens":  33020,
+        "wall_s":  4.04,
+        "turn":  "turn2_append"
+    },
+    {
+        "completion_tokens":  256,
+        "finish":  "length",
+        "prompt_tokens":  33115,
+        "wall_s":  7.65,
+        "turn":  "turn3_append"
+    }
+]

@@ -1,0 +1,16 @@
+
+NOTICE: Existing SQLite export found: K:\LM Studio\peasantsmith\glm-baseline\nsys\20261212-151437\p2_decode.sqlite
+        It is assumed file was previously exported from: K:\LM Studio\peasantsmith\glm-baseline\nsys\20261212-151437\p2_decode.nsys-rep
+        Consider using --force-export=true if needed.
+
+Processing [K:\LM Studio\peasantsmith\glm-baseline\nsys\20261212-151437\p2_decode.sqlite] with [C:\Program Files\NVIDIA Corporation\Nsight Systems 2026.1.3\target-windows-x64\reports\cuda_gpu_mem_time_sum.py]... 
+
+ ** CUDA GPU MemOps Summary (by Time) (cuda_gpu_mem_time_sum):
+
+ Time (%)  Total Time (ns)  Count  Avg (ns)  Med (ns)  Min (ns)  Max (ns)   StdDev (ns)            Operation           
+ --------  ---------------  -----  --------  --------  --------  ---------  -----------  ------------------------------
+     95.5       5846261939  12062  484684.3  122622.0       224  365040378    4251296.8  [CUDA memcpy Host-to-Device]  
+      3.3        204984458   1719  119246.3  124702.0       800     188477      30524.7  [CUDA memcpy Device-to-Host]  
+      1.1         65951345    102  646581.8  700952.0       256   11533687    1182134.7  [CUDA memset]                 
+      0.1          5452890    736    7408.8    7136.0       672      37055       3074.2  [CUDA memcpy Device-to-Device]
+
