@@ -116,8 +116,10 @@ capture-scale or build work. P2-class run logs are small; the 5 GB guard is inte
   References: stock bench 35.7, stock locked graphs 37.7, first-smoke 4.49 tok/s.
 - **Predictor/prefetch CLOSED:** built-in cross-layer recall@8 ≈68% (best available) yet
   tuned prefetch screen −12% (31.24 vs 35.37 direct). Do not re-attempt without new evidence.
-- **Export:** `EXPORT_README.md` + `patches/maya-exp.patch` (apply-check PASS vs pristine
-  reference). Local git repo prepared at work root; model/clone/build/captures excluded.
+- **Export:** `README.md` (canonical, goals + performance differences) +
+  `patches/maya-exp.patch` (apply-check PASS vs pristine
+  reference). GitHub: https://github.com/Karthi5672001/GLM-5.3-Flash-mods
+  Model/clone/build/captures excluded via `.gitignore`.
 - **Resume optimisation (only remaining options, in order):** (1) Phase 4 copy-engine
   fetch prototype (~5% ceiling, surgery — gate ≥3% e2e at capped 128K); (2) true 512K-prompt
   test (extend corpus past 412K tokens, capped preset, free-RAM floor check);
