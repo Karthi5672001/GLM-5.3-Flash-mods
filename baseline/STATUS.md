@@ -267,6 +267,20 @@ Ceiling reminder: perfect fetch hiding ≈58 tok/s locked; realistic remaining p
 - GitHub export: local repo prepared (see EXPORT_README.md); clone/build/captures/
   model excluded via .gitignore. Resume optimisation from Phase 4 decision point only.
 
+## UPDATE 2026-12-14 cleanup of unnecessary work (disk was C: 0.07 GB / K: 0.05 GB free)
+- Deleted regenerable tier only (all gitignored/untracked; repo tree still clean):
+  C baseline/ffnn_captures (1,134 MB, recreate: tools_prep/run_ffn_capture.ps1; predictor CLOSED),
+  baseline/iq_fixture.gguf (63 MB synthetic), k1_build*.log, __pycache__ dirs,
+  project-maya build/build-vision *.lib link intermediates (418 MB; exes kept).
+  K nsys raw reps (840 MB; stats.txt/memstats/engine.log kept; recapture: capture_nsys*.ps1),
+  glm-captures *.f16 activations (542 MB; routing.bin + prompt_tokens kept per capture),
+  glm-test-build build intermediates (kept Release/*.exe only: exp maya.exe + parity exes;
+  rebuild = fresh cmake configure in K:\GLM-5.3-Flash\glm-test-build).
+- Reclaimed: C: 0.07 -> 1.64 GB free; K: 0.05 -> 2.39 GB free. STILL below the 5 GB run guard -
+  free more space elsewhere before any capture/build-scale work.
+- Kept verified: reference+exp maya.exe, vision exe, .venv, final-config, patch, glm-exp source
+  (diff still +127/-14), all baseline summaries/logs, model folder untouched.
+
 ## On return (agent resumes at P2)
 1. Re-run env snapshot (verify commit limit ~166 GiB, pagefile sizes recorded).
 2. P2: Prompt B (576 tok) greedy, --max-new 512, config args as smoke + --stats,
