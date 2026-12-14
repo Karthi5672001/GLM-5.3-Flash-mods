@@ -6,7 +6,7 @@ from pathlib import Path
 ARMS = [('arm0_default+prof', '20261212-151735'), ('arm0b_graphs', '20261212-151837'),
         ('arm1_pf1', '20261212-151942'), ('arm2_pf2', '20261212-152045'),
         ('arm3_pf2cpu', '20261212-152148'), ('arm4_promote3', '20261212-152249')]
-BASE = Path(r"K:\LM Studio\peasantsmith\glm-baseline")
+BASE = Path(r"K:\GLM-5.3-Flash\glm-baseline")
 
 for name, stamp in ARMS:
     d = json.loads((BASE / stamp / "summary.json").read_text(encoding="utf-8"))

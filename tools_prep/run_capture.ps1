@@ -17,11 +17,11 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $root = (Get-Location).Path
-$expExe = 'K:\LM Studio\peasantsmith\glm-test-build\build-exp\Release\maya.exe'
+$expExe = 'K:\GLM-5.3-Flash\glm-test-build\build-exp\Release\maya.exe'
 if (-not (Test-Path $expExe)) { throw "experiment maya.exe not found: $expExe (build M1 first)" }
 
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-$capDir = "K:\LM Studio\peasantsmith\glm-captures\$Tag-$stamp"
+$capDir = "K:\GLM-5.3-Flash\glm-captures\$Tag-$stamp"
 $cbDir = Join-Path $capDir 'cb'
 New-Item -ItemType Directory -Force -Path $cbDir | Out-Null
 $tokensFile = Join-Path $capDir 'prompt_tokens.txt'
@@ -52,7 +52,7 @@ $eargs = @(
     -EngineArgs $eargs `
     -PromptFile $PromptTxt `
     -Runs 1 -MinFreeGB 5 `
-    -OutRoot 'K:\LM Studio\peasantsmith\glm-baseline' `
+    -OutRoot 'K:\GLM-5.3-Flash\glm-baseline' `
     -GitCommit 'f509cbac066915541aa2779a9df7030114a7dbdf'
 Remove-Item Env:GLM_CB_DIR, Env:GLM_CB_APPEND, Env:GLM_CB_ONLY -ErrorAction SilentlyContinue
 Write-Host "capture: $capDir"

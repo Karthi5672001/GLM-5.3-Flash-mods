@@ -19,7 +19,7 @@ $nsys = Get-ChildItem 'C:\Program Files\NVIDIA Corporation\Nsight Systems*\targe
 if (-not $nsys) { throw "nsys.exe not found under Nsight Systems install dir" }
 
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-$outDir = "K:\LM Studio\peasantsmith\glm-baseline\nsys\$stamp"  # C: disk-tight; nsys-rep can be 100s of MB
+$outDir = "K:\GLM-5.3-Flash\glm-baseline\nsys\$stamp"  # C: disk-tight; nsys-rep can be 100s of MB
 New-Item -ItemType Directory -Force -Path $outDir | Out-Null
 $env:MAYA_GLM_PROF = '1'
 

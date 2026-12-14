@@ -18,7 +18,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from eval_predictor import load_capture_rows, load_labels  # noqa: E402
 
-CAP_ROOT = Path(r"K:\LM Studio\peasantsmith\glm-captures")
+CAP_ROOT = Path(r"K:\GLM-5.3-Flash\glm-captures")
 
 
 def stream_eval(X, labels, n_expert=288, warmup=32, topk=8, topk_extra=12):

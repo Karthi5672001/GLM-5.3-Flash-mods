@@ -29,6 +29,6 @@ $eargs = @(
     -EngineArgs $eargs `
     -PromptFile (Join-Path $root 'prompts\prompt_b.txt') `
     -Runs $Runs -MinFreeGB 5 `
-    -OutRoot 'K:\LM Studio\peasantsmith\glm-baseline' `
+    -OutRoot 'K:\GLM-5.3-Flash\glm-baseline' `
     -GitCommit 'f509cbac066915541aa2779a9df7030114a7dbdf'
 Write-Host "Parse with: python tools_prep\parse_summary.py --batch <batch above>"

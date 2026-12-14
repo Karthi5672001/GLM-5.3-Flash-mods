@@ -68,7 +68,7 @@ cpu lane), glm fast prof stage breakdown, tier slots (VRAM/RAM), DONE timings.
   K2 not justified (~5%); KDA watch (~10% < 15%); DSA no.**
 
 **Clean-session addendum (2026-12-12 later, GPU clean, slots ~3030 VRAM + ~10250 RAM, disk reads = 0):**
-A/B matrix (1 run/arm, prompt B; batches K:\LM Studio\peasantsmith\glm-baseline\20261212-15xxxx):
+A/B matrix (1 run/arm, prompt B; batches K:\GLM-5.3-Flash\glm-baseline\20261212-15xxxx):
 - arm0b **graphs-on (production)**: **42.7 tok/s**, hit 74.0% — CUDA graphs are NOT unnecessary;
   +20.7% vs prof/direct arm0 (35.4), +13.6% vs tier-matched direct pf1 (37.6). Day-to-day protocol = graphs arm.
 - Prefetch (direct-launch by construction): pf1 37.59, pf2 36.90, pf2-at-cpu 37.25, fetchMs 8.96–11.08 (39–46%).

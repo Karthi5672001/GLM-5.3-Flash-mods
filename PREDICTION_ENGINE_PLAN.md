@@ -102,7 +102,7 @@ our per-layer attention window is thinner (~0.1–0.2 ms) → favour T2 + 2-laye
 
 ## 8. Milestones & exit criteria
 - M0 (done): floors measured (Markov 42.5% recall@8; heuristic prefetch net-negative vs graphs).
-- M1: **DONE 2026-12-12** — experiment worktree `K:\LM Studio\peasantsmith\glm-exp` (reference pristine),
+- M1: **DONE 2026-12-12** — experiment worktree `K:\GLM-5.3-Flash\glm-exp` (reference pristine),
   patch: `fast_dump` → `glmcb::write` (+include, 3 lines, glm_fast_path.cu). Built `build-exp\Release\maya.exe`.
   Validation (prompt A +8 tok): `attn_norm-3.f32` = 9 appended rows (147,456 B), all distinct/finite
   (tools_prep/validate_cb_capture.py PASS). Notes: rows = decode forwards (+maybe prefill-last row —

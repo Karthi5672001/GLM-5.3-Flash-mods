@@ -55,7 +55,7 @@ This file is the living handoff; update it as steps complete.
 - [x] P1 smoke (pre-pagefile-fix, correctness only): coherent output, 4.49 tok/s disk-bound,
       moe_fetch 93.4% — NOT a speed baseline. Batch `baseline/20261211-120137/`
 - [x] Fixture extraction verified on real shards (`baseline/fixtures_smoke/`)
-- [x] Test build (separate, `MAYA_BUILD_TESTS=ON`, VS2026 gen): `K:\LM Studio\peasantsmith\glm-test-build\build-tests`
+- [x] Test build (separate, `MAYA_BUILD_TESTS=ON`, VS2026 gen): `K:\GLM-5.3-Flash\glm-test-build\build-tests`
       Parity ALL PASS: glmd_mv_parity (GPU), native_expert_parity (AVX512/AVX2 IQ2 bitwise vs ggml;
       ggml wins 1-token single-thread, Maya wins batched), glmd_ref_parity, glm_ffn_parity --selftest,
       glm_moe_rows_test. (`iq_parity.exe` needs old-format fixtures — stale upstream comment, ignore.)
@@ -144,5 +144,5 @@ fallback flag works · reference build untouched (`git -C project-maya status` c
 - `baseline/model_manifest{,_tensors}.csv/.json` · `baseline/preflight.json` · `baseline/fixtures_smoke/`
 - `tools_prep/` all scripts above · `prompts/` locked prompts
 - Engine: `project-maya/build/maya.exe`, config `project-maya/maya-maya-s-v2-iq2_xxs.json`,
-  test build `K:\LM Studio\peasantsmith\glm-test-build\build-tests\Release\`
+  test build `K:\GLM-5.3-Flash\glm-test-build\build-tests\Release\`
 - Prep-plan original: `C:\Users\Karthi\.opencode\plan\pre-download-prep-plan.md`

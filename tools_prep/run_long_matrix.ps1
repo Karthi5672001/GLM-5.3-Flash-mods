@@ -31,11 +31,11 @@ foreach ($sz in $sizes) {
             '--ablate-default', 'off',
             '--stats'
         )
-        $before = Get-ChildItem 'K:\LM Studio\peasantsmith\glm-baseline' -Directory -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName
+        $before = Get-ChildItem 'K:\GLM-5.3-Flash\glm-baseline' -Directory -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName
         & (Join-Path $root 'tools_prep\run_baseline.ps1') -EngineExe (Join-Path $root 'project-maya\build\maya.exe') `
             -EngineArgs $eargs -PromptFile "baseline\long_prompt_$sz.txt" -Runs 1 -MinFreeGB 5 `
-            -OutRoot 'K:\LM Studio\peasantsmith\glm-baseline' -GitCommit 'f509cbac066915541aa2779a9df7030114a7dbdf' 2>&1 | Select-Object -Last 2 | Out-String -Width 200
-        $after = Get-ChildItem 'K:\LM Studio\peasantsmith\glm-baseline' -Directory -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName
+            -OutRoot 'K:\GLM-5.3-Flash\glm-baseline' -GitCommit 'f509cbac066915541aa2779a9df7030114a7dbdf' 2>&1 | Select-Object -Last 2 | Out-String -Width 200
+        $after = Get-ChildItem 'K:\GLM-5.3-Flash\glm-baseline' -Directory -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName
         $new = $after | Where-Object { $_ -notin $before } | Select-Object -First 1
         if ($new) { $batches += $new; Write-Output "batch=$new size=$sz combo=$combo" }
     }

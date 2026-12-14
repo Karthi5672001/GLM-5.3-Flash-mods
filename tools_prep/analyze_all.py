@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "baseline" / "analysis_long_context.txt"
 NSYS = r"C:\Program Files\NVIDIA Corporation\Nsight Systems 2026.1.3\target-windows-x64\nsys.exe"
-REP = Path(r"K:\LM Studio\peasantsmith\glm-baseline\nsys\20261212-151437\p2_decode.nsys-rep")
+REP = Path(r"K:\GLM-5.3-Flash\glm-baseline\nsys\20261212-151437\p2_decode.nsys-rep")
 
 LONG = {
     "20261212-171840": (8192, "stock"), "20261212-171937": (8192, "combo"),
@@ -55,7 +55,7 @@ def main():
     lines = ["=== LONG-CONTEXT MATRIX (DONE-line rates) ==="]
     rows = {}
     for stamp, (size, cfg) in LONG.items():
-        row = run_row(Path(r"K:\LM Studio\peasantsmith\glm-baseline") / stamp)
+        row = run_row(Path(r"K:\GLM-5.3-Flash\glm-baseline") / stamp)
         rows[(size, cfg)] = row
         if row:
             lines.append(f"{size:>7} tok {cfg:6s} prefill={row['prefill_done']} tok/s "
@@ -64,7 +64,7 @@ def main():
     lines.append("")
     lines.append("=== ALL BATCHES (first run of each summary.json) ===")
     found = []
-    for base in [ROOT / "baseline", Path(r"K:\LM Studio\peasantsmith\glm-baseline")]:
+    for base in [ROOT / "baseline", Path(r"K:\GLM-5.3-Flash\glm-baseline")]:
         if base.exists():
             found += sorted(base.glob("*/summary.json"))
     for sj in found:

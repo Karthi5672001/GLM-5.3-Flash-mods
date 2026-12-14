@@ -3,7 +3,7 @@
   P-A config A/B matrix (PREDICTION_KERNEL_PLAN Stage P-A1/P-A3), config-only, one run per arm.
   Arms: default | PREFETCH_N=1 | PREFETCH_N=2 | PREFETCH_N=2+PREFETCH_AT=cpu | PROMOTE_MIN=3
   Each arm: fresh engine start, Prompt B greedy 512 tok, MAYA_GLM_PROF=1.
-  Batches go to K:\LM Studio\peasantsmith\glm-baseline\<stamp_ab-arm>\ via run_baseline stamps;
+  Batches go to K:\GLM-5.3-Flash\glm-baseline\<stamp_ab-arm>\ via run_baseline stamps;
   afterwards script runs parse_summary on every arm batch and prints a comparison table.
   NOTE: runs are sequential separate engine starts (like P2). Compare decode_tok_s + glm stat
   (vram hit, disk reads, cpu lane) + tier slots recorded per run. Slot-count variance with free
@@ -48,15 +48,15 @@ try {
         foreach ($m in $managed) { [Environment]::SetEnvironmentVariable($m, $null, 'Process') }
         foreach ($k in $arm.env.Keys) { [Environment]::SetEnvironmentVariable($k, $arm.env[$k], 'Process') }
         Write-Host "=== $($arm.name) env=$($arm.env | ConvertTo-Json -Compress)"
-        $before = Get-ChildItem 'K:\LM Studio\peasantsmith\glm-baseline' -Directory -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName
+        $before = Get-ChildItem 'K:\GLM-5.3-Flash\glm-baseline' -Directory -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName
         & (Join-Path $root 'tools_prep\run_baseline.ps1') `
             -EngineExe (Join-Path $root 'project-maya\build\maya.exe') `
             -EngineArgs $baseArgs `
             -PromptFile (Join-Path $root 'prompts\prompt_b.txt') `
             -Runs 1 -MinFreeGB 5 `
-            -OutRoot 'K:\LM Studio\peasantsmith\glm-baseline' `
+            -OutRoot 'K:\GLM-5.3-Flash\glm-baseline' `
             -GitCommit 'f509cbac066915541aa2779a9df7030114a7dbdf'
-        $after = Get-ChildItem 'K:\LM Studio\peasantsmith\glm-baseline' -Directory -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName
+        $after = Get-ChildItem 'K:\GLM-5.3-Flash\glm-baseline' -Directory -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName
         $new = $after | Where-Object { $_ -notin $before } | Select-Object -First 1
         if ($new) { $batches += $new; Write-Host "arm batch: $new" }
     }

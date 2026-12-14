@@ -6,12 +6,12 @@
 #>
 $ErrorActionPreference = 'Continue'
 $root = (Get-Location).Path
-$expExe = 'K:\LM Studio\peasantsmith\glm-test-build\build-exp\Release\maya.exe'
+$expExe = 'K:\GLM-5.3-Flash\glm-test-build\build-exp\Release\maya.exe'
 $env:GLM_CB_APPEND = '1'
 $env:GLM_CB_ONLY = 'ffn_norm'
 Remove-Item Env:MAYA_GLM_PROF -ErrorAction SilentlyContinue
 
-$capRoot = 'K:\LM Studio\peasantsmith\glm-captures'
+$capRoot = 'K:\GLM-5.3-Flash\glm-captures'
 foreach ($cap in (Get-ChildItem $capRoot -Directory | Sort-Object Name)) {
     $tag = ($cap.Name -split '-2026')[0]
     $outDir = Join-Path $root "baseline\ffnn_captures\$tag"
@@ -32,7 +32,7 @@ foreach ($cap in (Get-ChildItem $capRoot -Directory | Sort-Object Name)) {
     Write-Output "=== ffn capture $tag ==="
     & (Join-Path $root 'tools_prep\run_baseline.ps1') -EngineExe $expExe -EngineArgs $eargs `
         -PromptFile "prompts_corpus\$tag.txt" -Runs 1 -MinFreeGB 5 `
-        -OutRoot 'K:\LM Studio\peasantsmith\glm-baseline' -GitCommit 'f509cbac066915541aa2779a9df7030114a7dbdf' 2>&1 | Select-Object -Last 2 | Out-String -Width 200
+        -OutRoot 'K:\GLM-5.3-Flash\glm-baseline' -GitCommit 'f509cbac066915541aa2779a9df7030114a7dbdf' 2>&1 | Select-Object -Last 2 | Out-String -Width 200
     $f3 = Get-Item (Join-Path $cbDir 'ffn_norm-3.f32') -ErrorAction SilentlyContinue
     if ($f3) { Write-Output "  ffn_norm-3 rows=$([math]::Round($f3.Length/16384))" }
 }

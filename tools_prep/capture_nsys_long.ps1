@@ -11,7 +11,7 @@ $nsys = Get-ChildItem 'C:\Program Files\NVIDIA Corporation\Nsight Systems*\targe
     Select-Object -First 1 -ExpandProperty FullName
 if (-not $nsys) { throw "nsys not found" }
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-$outDir = "K:\LM Studio\peasantsmith\glm-baseline\nsys-long\$stamp"
+$outDir = "K:\GLM-5.3-Flash\glm-baseline\nsys-long\$stamp"
 New-Item -ItemType Directory -Force -Path $outDir | Out-Null
 $env:MAYA_GLM_PROF = '1'
 $env:MAYA_GLM_RAM_GB = '54'; $env:MAYA_GLM_RAM_HEADROOM_GB = '16'; $env:MAYA_GLM_PROMOTE_MIN = '6'

@@ -23,7 +23,7 @@ from eval_predictor import (  # noqa: E402
     train_linear_logistic,
 )
 
-CAP_ROOT = Path(r"K:\LM Studio\peasantsmith\glm-captures")
+CAP_ROOT = Path(r"K:\GLM-5.3-Flash\glm-captures")
 
 
 def aligned_pairs(cap_dir, seam, layer, feat_layer=None):

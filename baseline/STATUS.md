@@ -60,7 +60,7 @@
 ## UPDATE 2026-12-12 later — fixtures + test build DONE, all parity green
 - tools_prep/extract_fixtures.py + synthetic test PASS; real slices extracted to
   baseline/fixtures_smoke/ (blk.3 gate expert17 2,162,688 B; blk.44 down IQ3_XXS expert5 rows0-64 50,176 B).
-- Test build (separate, MAYA_BUILD_TESTS=ON, VS2026 gen, sm_120): K:\LM Studio\peasantsmith\glm-test-build\build-tests (0.64 GB).
+- Test build (separate, MAYA_BUILD_TESTS=ON, VS2026 gen, sm_120): K:\GLM-5.3-Flash\glm-test-build\build-tests (0.64 GB).
   PASS: glmd_mv_parity (GPU, all types err~1e-6), glmd_ref_parity, glm_ffn_parity --selftest,
   glm_moe_rows_test, native_expert_parity layers 4/5/7/8 (AVX512+AVX2 IQ2 gate rows bitwise vs ggml;
   1-token ggml faster single-thread, Maya kernels win batched 3-token).
@@ -97,7 +97,7 @@
   locked-prompt graphs arm 42.7 tok/s. Baselines: P2 batch + A/B batches (K glm-baseline).
 
 ## UPDATE 2026-12-12 M1 DONE (prediction data pipeline unblocked)
-- Experiment worktree K:\LM Studio\peasantsmith\glm-exp @f509cbac + 3-line patch
+- Experiment worktree K:\GLM-5.3-Flash\glm-exp @f509cbac + 3-line patch
   (fast_dump -> glmcb::write in glm_fast_path.cu); built build-exp\Release\maya.exe.
   Reference clone still clean. Validation: attn_norm appends 9 distinct finite rows (was 1);
   validate_cb_capture.py PASS. Prefill-path dumps bypass ONLY filter (1 row each, harmless).

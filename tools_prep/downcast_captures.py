@@ -3,7 +3,7 @@
 
 Keeps row counts/layout identical (4096 values/row). Does NOT delete originals —
 run verify step separately before deleting f32 files and non-attn seams.
-Usage: downcast_captures.py K:\\LM Studio\\peasantsmith\\glm-captures
+Usage: downcast_captures.py K:\\GLM-5.3-Flash\\glm-captures
 """
 import sys
 from pathlib import Path
