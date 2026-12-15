@@ -26,10 +26,6 @@ $nsys = Get-ChildItem 'C:\Program Files\NVIDIA Corporation\Nsight Systems*\targe
 
 $gpuRows = @()
 try {
-    $smi = if (Get-Command nvidia-smi -ErrorAction SilentlyContinue) { 'nvidia-smi' }
-           elseif ($nsys) { Join-Path (Split-Path $nsys) '..\..\..\..\..\NVIDIA Corporation\NVSMI\nvidia-smi.exe' }
-           else { $null }
-    if ($smi -and (Test-Path $smi -ErrorAction SilentlyContinue -PathType Leaf -ErrorAction SilentlyContinue)) { }
     $smiPath = (Get-Command nvidia-smi -ErrorAction SilentlyContinue).Source
     if (-not $smiPath) { $smiPath = 'C:\Windows\System32\nvidia-smi.exe' }
     if (Test-Path $smiPath) {

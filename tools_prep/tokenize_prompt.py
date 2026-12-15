@@ -9,6 +9,7 @@ Usage:
   tokenize_prompt.py --decode-ids FILE   # detokenize a comma/space separated id file to stdout
 """
 import argparse
+import hashlib
 import sys
 from pathlib import Path
 
@@ -35,7 +36,7 @@ def main():
     text = Path(a.inp).read_text(encoding="utf-8")
     ids = tok.encode(text)
     Path(a.out).write_text(",".join(str(i) for i in ids), encoding="utf-8")
-    print(f"{a.inp}: {len(ids)} tokens, sha256-file -> {a.out}")
+    print(f"{a.inp}: {len(ids)} tokens, sha256-file={hashlib.sha256(Path(a.out).read_bytes()).hexdigest()[:16]}... -> {a.out}")
     print(f"first10={ids[:10]} last5={ids[-5:]}")
     return 0
 

@@ -254,8 +254,8 @@ excluded while summaries are kept.
    `START-MAYA.bat --setup --yes --plain --no-start --gguf-dir <model folder> --model Maya-S-v2-IQ2_XXS`
    (needs CUDA 13.3 + VS2026).
 3. Copy [`final-config/`](final-config/): use `launch-full.ps1` for ≤128K
-   contexts, `launch-safe.ps1` for 256K–512K with the RAM guarantee (raise
-   `--max-context` in the config copy for >32K serve contexts).
+   contexts, `launch-safe.ps1` for 256K–512K with the RAM guarantee (it derives a
+   config copy with `--max-context 524288` by default; `-MaxContext N` overrides).
 4. Verify with the scripts below; expect ~37.7 tok/s stock / ~45 tok/s
    final-config on the locked prompt.
 

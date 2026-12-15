@@ -8,9 +8,9 @@
 param([int]$Runs = 2)
 $ErrorActionPreference = 'Stop'
 $root = (Get-Location).Path
-foreach ($v in @('MAYA_GLM_PROF', 'MAYA_GLM_PREFETCH_N', 'MAYA_GLM_PREFETCH_AT', 'GLM_CB_DIR', 'GLM_CB_APPEND', 'GLM_CB_ONLY', 'MAYA_GLM_PROMOTE_MIN')) {
-    Remove-Item "Env:$v" -ErrorAction SilentlyContinue
-}
+# Stock reference: clear EVERY Maya/tuning env var (a leftover preset would silently change the arm).
+Get-ChildItem Env: | Where-Object { $_.Name -like 'MAYA_GLM_*' -or $_.Name -like 'GLM_CB_*' } |
+    ForEach-Object { Remove-Item "Env:$($_.Name)" -ErrorAction SilentlyContinue }
 $eargs = @(
     '--glm-pack', 'K:\LM Studio\peasantsmith\GLM-5.3-Flash-Maya-GGUF\pack',
     '--tokens-file', (Join-Path $root 'baseline\tokens_prompt_b.txt'),

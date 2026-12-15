@@ -13,6 +13,10 @@ Both use `maya-final-config.json` = installed config with `--expert-profile` poi
 custom per-PC profile in this folder (`custom-profile.bin`, built from routing captures;
 +6.6% locked vs shipped profile, neutral on short chat).
 
+`launch-safe.ps1` writes a derived config copy with `--max-context 524288` by default
+(`-MaxContext 262144` to override) so the long-context preset works out of the box; the
+banked `maya-final-config.json` itself stays at the stock 32768 cap.
+
 ## Optional: long-generation mode
 Add `--prefill 8192` to the config args (or the launch args): decode +11% at capped 128K,
 prefill −15% (TTFT). Break-even ≈1,100 generated tokens per load. Default (auto) otherwise.

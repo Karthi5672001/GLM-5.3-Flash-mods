@@ -169,7 +169,8 @@ def parse_run(run_dir, env_ref=""):
          row["ram_fetches_per_tok"], row["disk_reads_per_tok"], row["disk_waits_per_tok"],
          row["disk_ms_per_tok"], row["promotions_per_tok"], row["cpu_lane_per_tok"],
          row["cpu_lane_ms_per_tok"]) = [float(x) for x in m.groups()]
-        row.setdefault("decode_tok_s", row["decode_tok_s_stat"])
+        if row.get("decode_tok_s") is None and row.get("decode_tok_s_stat") is not None:
+            row["decode_tok_s"] = row["decode_tok_s_stat"]
 
     # INFO line (tier sizing at load)
     m = re.search(r"expert_slots=(\d+).*?vram_slots=(\d+) vram_gb=([\d.]+) ram_slots=(\d+) ram_gb=([\d.]+)", text)
